@@ -1,44 +1,35 @@
-@startuml
-skinparam rectangle {
-    BackgroundColor White
-    BorderColor Black
-}
+```mermaid
+flowchart TD
+    %% Entidades
+    Datos["EQUIPO DE DATOS"]
+    Usuario["USUARIO"]
+    Sistema("TROTAMUNDOS\nsistema de gestión de viajes")
+    Redes["REDES SOCIALES"]
+    Correo["SERVICIO DE CORREO\nELECTRÓNICO"]
+    APIs["APIs DE PROVEEDORES\nDE VIAJE"]
+    Agencia["AGENCIA DE VIAJES\nPREFERIDA"]
 
-' Definición de las entidades
-rectangle "EQUIPO DE DATOS" as Datos
+    style Sistema fill:#D2E0FB,stroke:#333,stroke-width:2px
 
-rectangle "USUARIO" as Usuario
+    %% Flujos con el Usuario
+    Sistema -- "Vista de panel de reservas" --> Usuario
+    Usuario -- "Gestionar reserva<br>Registrar usuario<br>Filtrar y crear whitelists" --> Sistema
 
-rectangle "\"TROTAMUNDOS\"\nsistema de gestión de viajes" as Sistema #D2E0FB
+    %% Flujos con el Equipo de Datos
+    Datos -- "Consultar datos" --> Sistema
+    Sistema -- "Retornar datos para monetización" --> Datos
 
-rectangle "REDES SOCIALES" as Redes
+    %% Flujos con Redes Sociales
+    Sistema -- "Compartir itinerario" --> Redes
 
-rectangle "SERVICIO DE CORREO\nELECTRÓNICO" as Correo
+    %% Flujos con Correo Electrónico
+    Sistema -- "Buscar y escanear correos" --> Correo
+    Correo -- "Retornar correos de viaje" --> Sistema
 
-rectangle "APIs DE PROVEEDORES\nDE VIAJE" as APIs
+    %% Flujos con APIs de Proveedores
+    Sistema -- "Consultas a traves de APIs estándar" --> APIs
+    APIs -- "Información de reservas" --> Sistema
 
-rectangle "AGENCIA DE VIAJES\nPREFERIDA" as Agencia
-
-' Flujos de datos con el Usuario
-Sistema -> Usuario : Vista de panel de reservas
-Usuario --> Sistema : Gestionar reserva\nRegistrar usuario\nFiltrar y crear whitelists de correo
-
-' Flujos de datos con el Equipo de Datos
-Datos --> Sistema : Consultar datos
-Sistema -> Datos : Retornar datos para monetización
-
-' Flujos de datos con Redes Sociales
-Sistema -> Redes : Compartir itinerario
-
-' Flujos de datos con el Correo Electrónico
-Sistema --> Correo : Buscar y escanear correos de viajes
-Correo -> Sistema : Retornar correos de viaje
-
-' Flujos de datos con APIs de Proveedores
-Sistema --> APIs : Consultas a traves de APIs estándar
-APIs -> Sistema : Información de reservas
-
-' Flujos de datos con la Agencia de Viajes
-Sistema --> Agencia : Derivación de casos y detalles del usuario
-Agencia -> Sistema : Resolución de casos
-@enduml
+    %% Flujos con Agencia de Viajes
+    Sistema -- "Derivación y detalles del usuario" --> Agencia
+    Agencia -- "Resolución de casos" --> Sistema
