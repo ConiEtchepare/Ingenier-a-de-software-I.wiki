@@ -41,6 +41,9 @@ flowchart TD
     Agencia -- "Resolución de casos" --> Sistema
 ```
 
+## Requerimientos Funcionales
+
+
 ## Drivers Arquitectónicos Inmutables
 
 ### Performance
