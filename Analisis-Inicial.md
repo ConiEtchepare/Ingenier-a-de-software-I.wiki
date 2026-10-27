@@ -57,7 +57,7 @@ flowchart TD
 * **Entorno:** Operación continua de uso global.
 * **Artefacto:** Arquitectura de servidores y despliegue.
 * **Respuesta:** El sistema mantiene el servicio o conmuta rápidamente para mitigar la caída.
-* **Medida de Respuesta:** Accesible en todo momento, tolerando un máximo de 5 minutos por mes de tiempo de inactividad no planificado[cite: 3].
+* **Medida de Respuesta:** Accesible en todo momento, tolerando un máximo de 5 minutos por mes de tiempo de inactividad no planificado.
 
 ### Escalabilidad
 * **Fuente:** Base de 15 millones de cuentas de usuario.
