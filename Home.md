@@ -11,6 +11,6 @@ Este repositorio documenta las decisiones de diseño y la construcción de la ar
 * Las vistas arquitectónicas (módulos, componentes, despliegue).
 
 ## Integrantes del grupo
-* ** Colonna Abril ** *
-* ** Etchepare Constanza ** *
-* ** Gil Agustina ** *
+* Colonna Abril
+* Etchepare Constanza
+* Gil Agustina
