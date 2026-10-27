@@ -9,3 +9,8 @@ Este repositorio documenta las decisiones de diseño y la construcción de la ar
 * Las iteraciones del proceso de diseño.
 * Las decisiones arquitectónicas capturadas mediante ADRs (Architecture Decision Records) bajo el formato MADR.
 * Las vistas arquitectónicas (módulos, componentes, despliegue).
+
+## Integrantes del grupo
+* ** Colonna Abril ** *
+* ** Etchepare Constanza ** *
+* ** Gil Agustina ** *
