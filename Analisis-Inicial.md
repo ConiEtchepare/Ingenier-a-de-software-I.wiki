@@ -38,6 +38,6 @@ flowchart TD
 
     %% Flujos con Agencia de Viajes
     Sistema -- "Derivación y detalles del usuario" --> Agencia
-    Agencia -- "Resolución de casos" --> Sistema 
+    Agencia -- "Resolución de casos" --> Sistema
 
 ## Drivers Arquitectónicos Inmutables
