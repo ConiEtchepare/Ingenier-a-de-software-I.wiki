@@ -108,4 +108,4 @@ flowchart TD
 ### Registro de Decisiones de Diseño 
 Para documentar la justificación detrás de las decisiones arquitectónicas tomadas, utilizamos explícitamente ADR para preservar el contexto de las decisiones.
 Las resoluciones clave de esta iteración se registran bajo este formato:
-ADR-01: Adopción de la Arquitectura de Microservicios orientados a Eventos con API Gateway.
+* **ADR-01:** Adopción de la Arquitectura de Microservicios orientados a Eventos con API Gateway.
