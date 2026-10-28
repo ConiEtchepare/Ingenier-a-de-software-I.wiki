@@ -51,7 +51,7 @@ flowchart TD
 * *Resolución de Problemas:* Integración con la agencia de viajes preferida del usuario.
 * *Analítica de Datos:* Recopilación de datos para consultas analíticas pesadas del equipo de datos.
 
-## Drivers Arquitectónicos Inmutables
+## Escenarios de Atributos de Calidad
 
 ### Performance
 * **Fuente de estímulo:** Sistemas de terceros y usuarios.
