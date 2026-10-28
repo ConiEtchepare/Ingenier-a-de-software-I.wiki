@@ -108,3 +108,10 @@ flowchart TD
 * **Artefacto:** Interfaz de usuario.
 * **Respuesta:** El sistema adapta su operación a la región y aprovecha los recursos de hardware del dispositivo.
 * **Medida de Respuesta:** Operación arquitectónicamente preparada para el mercado internacional, brindando una interfaz que utiliza capacidades nativas.
+
+## Restricciones 
+
+* **Integración vía APIs Estándar:** La comunicación con proveedores de viaje y correo debe realizarse exclusivamente a través de sus APIs o protocolos estándar existentes, sin modificar los sistemas externos.
+* **Acceso y privacidad de correo:** El escaneo de correos para extraer itinerarios depende del acceso autorizado mediante mecanismos de autenticación y delegación de permisos de terceros.
+* **Soporte Multi-Plataforma:** La arquitectura del backend debe exponer contratos e interfaces reutilizables para clientes Web y clientes Móviles con soporte de capacidades nativas.
+* **Despliegue Multiregión:** La infraestructura y la capa de datos deben estar preparadas para operar en un entorno distribuido globalmente para mantener baja latencia en distintos países.
