@@ -59,7 +59,27 @@ C. Táctica de Interoperabilidad y Modifiabilidad
 
 En este paso capturamos la representación visual de la estructura creada y registramos las decisiones importantes para facilitar su análisis y construcción futura.
 
-### Boceto de la Vista de Componentes y Conectores (Nivel 1)
+### Vista de Módulos 
+Esta vista muestra la estructura estática del sistema, ilustrando cómo el software de Trotamundos se descompone lógicamente en módulos o unidades de implementación independientes, sin detallar sus protocolos de comunicación en tiempo de ejecución:
+
+```mermaid
+flowchart TD
+    Trotamundos["Sistema Trotamundos"]
+    
+    Trotamundos --> CapaPresentacion["Capa de Presentación"]
+    CapaPresentacion --> ModWeb["Módulo Cliente Web"]
+    CapaPresentacion --> ModMovil["Módulo Aplicación Móvil"]
+
+    Trotamundos --> CapaNegocio["Módulos de Negocio (Microservicios)"]
+    CapaNegocio --> ModAuth["Módulo de Usuarios y Autenticación"]
+    CapaNegocio --> ModViajes["Módulo Central de Viajes"]
+    CapaNegocio --> ModAnalitica["Módulo de Analítica de Datos"]
+
+    Trotamundos --> CapaIntegracion["Módulos de Integración Externa"]
+    CapaIntegracion --> ModCorreo["Módulo de Ingesta de Correo"]
+    CapaIntegracion --> ModConectores["Módulo de Conectores de Proveedores"]
+
+### Boceto de la Vista de Componentes y Conectores
 
 ```mermaid
 flowchart TD
@@ -84,3 +104,8 @@ flowchart TD
         ProviderSvc <-->|"APIs REST Estándar"| ExternalTravel["APIs de Proveedores"]
         AnalyticsSvc --> DataTeam["Equipo de Datos Interno"]
     end
+
+### Registro de Decisiones de Diseño 
+Para documentar la justificación detrás de las decisiones arquitectónicas tomadas, utilizamos explícitamente ADR para preservar el contexto de las decisiones.
+Las resoluciones clave de esta iteración se registran bajo este formato:
+ADR-01: Adopción de la Arquitectura de Microservicios orientados a Eventos con API Gateway.
