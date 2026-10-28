@@ -43,7 +43,7 @@ C. Táctica de Interoperabilidad y Modifiabilidad
 
 ### Instanciación y Asignación de Responsabilidades:
 * **API Gateway (Puerta de Enlace de API):** Punto único de entrada al sistema. Asigna responsabilidades de ruteo, autenticación perimetral, terminación SSL, limitación de tasa (throttling) y adaptación de formatos de datos para los clientes Web y la Aplicación Móvil.
-* **Servicio de Usuarios y Autenticación: Gestión de identidades, perfiles de usuario y almacenamiento seguro de tokens de autorización.
+* **Servicio de Usuarios y Autenticación:** Gestión de identidades, perfiles de usuario y almacenamiento seguro de tokens de autorización.
 * **Servicio Central de Itinerarios y Viajes:** Módulo principal del dominio para la consolidación de viajes, estado de reservas y listas de remitentes seguros (whitelists).
 * **Servicio de Ingesta de Correos:** Componente asincrónico dedicado exclusivamente al sondeo, escaneo y extracción automática de reservas desde las casillas de correo electrónico.
 * **Conectores de Proveedores de Viajes:** Capa de adaptadores aislados encargada de traducir los contratos heterogéneos de aerolíneas, hoteles y empresas de transporte hacia los modelos de datos internos del sistema.
@@ -54,3 +54,33 @@ C. Táctica de Interoperabilidad y Modifiabilidad
 * Clientes <-> API Gateway: Protocolo HTTPS / REST definido mediante contratos de especificación formales (cumpliendo el enfoque Spec-Driven).
 * Servicios <-> Bus de Eventos: Publicación y suscripción asincrónica mediante esquemas de eventos de datos estandarizados.
 * Conectores <-> APIs Externas: Conexiones salientes HTTPS utilizando credenciales y delegación de permisos mediante protocolos estándar de autorización.
+
+## Paso 6: Dibujo de vistas y documentación de decisiones de diseño
+
+En este paso capturamos la representación visual de la estructura creada y registramos las decisiones importantes para facilitar su análisis y construcción futura.
+
+### Boceto de la Vista de Componentes y Conectores (Nivel 1)
+
+```mermaid
+graph TD
+    ClientWeb["Cliente Web"] -->|HTTPS / REST (Spec-Driven)| Gateway["API Gateway"]
+    ClientApp["Aplicación Móvil"] -->|HTTPS / REST (Spec-Driven)| Gateway
+
+    subgraph "Backend Central (Microservicios)"
+        Gateway --> AuthSvc["Servicio de Usuarios y Autenticación"]
+        Gateway --> TripSvc["Servicio Central de Itinerarios y Viajes"]
+        
+        TripSvc --> EventBus(("Bus de Eventos (Broker Asincrónico)"))
+        
+        EmailSvc["Servicio de Ingesta de Correos"] -->|Eventos estandarizados| EventBus
+        ProviderSvc["Conectores de Proveedores de Viajes"] -->|Eventos estandarizados| EventBus
+        
+        EventBus -->|Suscripción| TripSvc
+        EventBus -->|Suscripción| AnalyticsSvc["Procesador de Datos Analíticos"]
+    end
+
+    subgraph "Sistemas Externos"
+        EmailSvc <-->|Autorización estándar y APIs| ExternalEmail["Servicios de Correo"]
+        ProviderSvc <-->|APIs REST Estándar| ExternalTravel["APIs de Proveedores"]
+        AnalyticsSvc --> DataTeam["Equipo de Datos Interno"]
+    end
