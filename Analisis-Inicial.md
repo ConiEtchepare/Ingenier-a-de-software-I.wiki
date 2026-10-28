@@ -43,17 +43,17 @@ flowchart TD
 
 ## Requerimientos Funcionales
 
-* *Procesamiento de Correo:* Búsqueda y escaneo para agregar reservas automáticamente.
-* *Filtros y Whitelists:* Creación de listas de remitentes seguros.
-* *Integración con Terceros:* Conexión vía APIs estándar con intercambios de viajes para obtener detalles y actualizaciones.
-* *Gestión Manual:* Capacidad de agregar, actualizar o eliminar reservas manualmente.
-* *Ciclo de Vida del Viaje:* Agrupación de elementos por viaje y archivado automático al finalizar.
-* *Resolución de Problemas:* Integración con la agencia de viajes preferida del usuario.
-* *Analítica de Datos:* Recopilación de datos para consultas analíticas pesadas del equipo de datos.
+* **RF-01 - Procesamiento de Correo:** Búsqueda y escaneo para agregar reservas automáticamente.
+* **RF-02 - Filtros y Whitelists:** Creación de listas de remitentes seguros.
+* **RF-03 - Integración con Terceros:** Conexión vía APIs estándar con intercambios de viajes para obtener detalles y actualizaciones.
+* **RF-04 - Gestión Manual:** Capacidad de agregar, actualizar o eliminar reservas manualmente.
+* **RF-05 - Ciclo de Vida del Viaje:** Agrupación de elementos por viaje y archivado automático al finalizar.
+* **RF-06 - Resolución de Problemas:** Integración con la agencia de viajes preferida del usuario.
+* **RF-07 - Analítica de Datos:** Recopilación de datos para consultas analíticas pesadas del equipo de datos.
 
 ## Escenarios de Atributos de Calidad
 
-### Performance
+### QA-01 - Performance
 * **Fuente de estímulo:** Sistemas de terceros y usuarios.
 * **Estímulo:** Actualizaciones de reservas externas y solicitudes de acceso a la web o app móvil.
 * **Entorno:** Operación normal.
@@ -61,7 +61,7 @@ flowchart TD
 * **Respuesta:** El sistema procesa los datos externos y renderiza la información en la pantalla.
 * **Medida de Respuesta:** Las actualizaciones deben reflejarse dentro de los 5 minutos posteriores a su generación, el tiempo de respuesta web debe ser máximo de 800ms, y el primer despliegue (FCP) en móviles menor a 1.4 segundos.
 
-### Disponibilidad
+### QA-02 - Disponibilidad
 * **Fuente de estímulo:** Falla interna o de infraestructura de red.
 * **Estímulo:** El sistema sufre una interrupción de recursos.
 * **Entorno:** Operación normal.
@@ -69,7 +69,7 @@ flowchart TD
 * **Respuesta:** El sistema prevee y detecta fallas manteniendo su propio funcionamiento con éxito.
 * **Medida de Respuesta:** Accesible en todo momento, tolerando un máximo de 5 minutos por mes de tiempo de inactividad no planificado.
 
-### Escalabilidad
+### QA-03 - Escalabilidad
 * **Fuente de estímulo:** Base de 15 millones de cuentas de usuario.
 * **Estímulo:** Picos de uso marcados y dramáticos ante eventos disruptivos masivos.
 * **Entorno:** Operación bajo alta demanda.
@@ -77,7 +77,7 @@ flowchart TD
 * **Respuesta:** El sistema proporciona soporte a las cuentas de usuario.
 * **Medida de Respuesta:** Capacidad operativa ininterrumpida para 2 millones de usuarios activos semanales y soporte total frente a operaciones de alta demanda.
 
-### Interoperabilidad
+### QA-04 - Interoperabilidad
 * **Fuente de estímulo:** Sistemas externos.
 * **Estímulo:** Necesidad de escanear correos, obtener detalles de reservas o compartir itinerarios.
 * **Entorno:** Tiempo de ejecución.
@@ -85,7 +85,7 @@ flowchart TD
 * **Respuesta:** El sistema se comunica y acopla de forma fluida con las plataformas de terceros.
 * **Medida de respuesta:** Integración exitosa comprobable a través del uso exclusivo de APIs estándar.
 
-### Seguridad
+### QA-05 - Seguridad
 * **Fuente de estímulo:** Usuarios y proveedores de correo.
 * **Estímulo:** Intento de acceso a información personal de correos y acciones para compartir itinerarios.
 * **Entorno:** Operación normal.
@@ -93,7 +93,7 @@ flowchart TD
 * **Respuesta:** El sistema valida credenciales y restringe la visibilidad de los datos.
 * **Medida de Respuesta:** Garantiza acceso seguro y autorizado a los correos, asegurando que solo personas específicas designadas puedan visualizar los itinerarios compartidos.
 
-### Evolucionabilidad y Mantenibilidad
+### QA-06 - Evolucionabilidad y Mantenibilidad
 * **Fuente de estímulo:** Equipo de desarrollo de Trotamundos.
 * **Estímulo:** Requerimiento futuro de integrar otros medios de transporte.
 * **Entorno:** Fase de desarrollo. 
@@ -101,7 +101,7 @@ flowchart TD
 * **Respuesta:** La arquitectura permite extender el dominio agregando nuevos módulos sin reestructurar el núcleo existente.
 * **Medida de Respuesta:** Alta trazabilidad del código y facilitación de evaluaciones futuras logradas mediante el uso de ADRs y desarrollo basado en contratos (Spec-driven).
 
-### Usabilidad e Internacionalización
+### QA-07 - Usabilidad e Internacionalización
 * **Fuente de estímulo:** Usuario.
 * **Estímulo:** Uso del sistema en un mercado internacional desde un dispositivo móvil.
 * **Entorno:** Operación normal.
@@ -111,10 +111,10 @@ flowchart TD
 
 ## Restricciones 
 
-* **Integración vía APIs Estándar:** La comunicación con proveedores de viaje y correo debe realizarse exclusivamente a través de sus APIs o protocolos estándar existentes, sin modificar los sistemas externos.
-* **Acceso y privacidad de correo:** El escaneo de correos para extraer itinerarios depende del acceso autorizado mediante mecanismos de autenticación y delegación de permisos de terceros.
-* **Soporte Multi-Plataforma:** La arquitectura del backend debe exponer contratos e interfaces reutilizables para clientes Web y clientes Móviles con soporte de capacidades nativas.
-* **Despliegue Multiregión:** La infraestructura y la capa de datos deben estar preparadas para operar en un entorno distribuido globalmente para mantener baja latencia en distintos países.
+* **CON-01 - Integración vía APIs Estándar:** La comunicación con proveedores de viaje y correo debe realizarse exclusivamente a través de sus APIs o protocolos estándar existentes, sin modificar los sistemas externos.
+* **CON-02 - Acceso y privacidad de correo:** El escaneo de correos para extraer itinerarios depende del acceso autorizado mediante mecanismos de autenticación y delegación de permisos de terceros.
+* **CON-03 - Soporte Multi-Plataforma:** La arquitectura del backend debe exponer contratos e interfaces reutilizables para clientes Web y clientes Móviles con soporte de capacidades nativas.
+* **CON-04 - Despliegue Multiregión:** La infraestructura y la capa de datos deben estar preparadas para operar en un entorno distribuido globalmente para mantener baja latencia en distintos países.
 
 ## Preocupaciones Arquitectónicas (Concerns)
 
