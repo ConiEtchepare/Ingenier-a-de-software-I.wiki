@@ -47,39 +47,39 @@ flowchart TD
 ## Drivers Arquitectónicos Inmutables
 
 ### Performance
-* **Fuente:** Sistemas de terceros y usuarios.
+* **Fuente de estímulo:** Sistemas de terceros y usuarios.
 * **Estímulo:** Actualizaciones de reservas externas y solicitudes de acceso a la web o app móvil.
 * **Entorno:** Operación normal.
-* **Artefacto:** Sistema central e interfaces de usuario.
+* **Artefacto:** Sistema e interfaces de usuario.
 * **Respuesta:** El sistema procesa los datos externos y renderiza la información en la pantalla.
 * **Medida de Respuesta:** Las actualizaciones deben reflejarse dentro de los 5 minutos posteriores a su generación, el tiempo de respuesta web debe ser máximo de 800ms, y el primer despliegue (FCP) en móviles menor a 1.4 segundos.
 
 ### Disponibilidad
-* **Fuente:** Falla interna o de infraestructura de red.
+* **Fuente de estímulo:** Falla interna o de infraestructura de red.
 * **Estímulo:** El sistema sufre una interrupción de recursos.
-* **Entorno:** Operación continua de uso global.
-* **Artefacto:** Arquitectura de servidores y despliegue.
-* **Respuesta:** El sistema mantiene el servicio o conmuta rápidamente para mitigar la caída.
+* **Entorno:** Operación normal.
+* **Artefacto:** Servidores de red.
+* **Respuesta:** El sistema prevee y detecta fallas manteniendo su propio funcionamiento con éxito.
 * **Medida de Respuesta:** Accesible en todo momento, tolerando un máximo de 5 minutos por mes de tiempo de inactividad no planificado.
 
 ### Escalabilidad
-* **Fuente:** Base de 15 millones de cuentas de usuario.
-* **Estímulo:** Picos de uso marcados y dramáticos ante eventos disruptivos masivos (ej. disrupciones climáticas).
-* **Entorno:** Operación bajo sobrecarga extrema de tráfico.
-* **Artefacto:** Infraestructura general de la plataforma.
-* **Respuesta:** El sistema dimensiona sus recursos dinámicamente para absorber las conexiones entrantes.
-* **Medida de Respuesta:** Capacidad operativa ininterrumpida para 2 millones de usuarios activos semanales y soporte total de los picos de tráfico.
+* **Fuente de estímulo:** Base de 15 millones de cuentas de usuario.
+* **Estímulo:** Picos de uso marcados y dramáticos ante eventos disruptivos masivos.
+* **Entorno:** Operación bajo alta demanda.
+* **Artefacto:** El sistema.
+* **Respuesta:** El sistema proporciona soporte a las cuentas de usuario.
+* **Medida de Respuesta:** Capacidad operativa ininterrumpida para 2 millones de usuarios activos semanales y soporte total frente a operaciones de alta demanda.
 
 ### Interoperabilidad
-* **Fuente:** Sistemas externos (aerolíneas, hoteles, arrendadoras, correos y redes sociales).
+* **Fuente de estímulo:** Sistemas externos.
 * **Estímulo:** Necesidad de escanear correos, obtener detalles de reservas o compartir itinerarios.
 * **Entorno:** Tiempo de ejecución.
-* **Artefacto:** Capa de integración y APIs externas.
+* **Artefacto:** Módulo de integración.
 * **Respuesta:** El sistema se comunica y acopla de forma fluida con las plataformas de terceros.
 * **Medida de respuesta:** Integración exitosa comprobable a través del uso exclusivo de APIs estándar.
 
 ### Seguridad
-* **Fuente:** Usuarios y proveedores de correo.
+* **Fuente de estímulo:** Usuarios y proveedores de correo.
 * **Estímulo:** Intento de acceso a información personal de correos y acciones para compartir itinerarios.
 * **Entorno:** Operación normal.
 * **Artefacto:** Módulo de autorización y gestión de accesos.
@@ -87,17 +87,17 @@ flowchart TD
 * **Medida de Respuesta:** Garantiza acceso seguro y autorizado a los correos, asegurando que solo personas específicas designadas puedan visualizar los itinerarios compartidos.
 
 ### Evolucionabilidad y Mantenibilidad
-* **Fuente:** Arquitectos y equipo de desarrollo de Trotamundos.
-* **Estímulo:** Requerimiento futuro de integrar otros medios de transporte (trenes, autobuses).
-* **Entorno:** Tiempo de diseño y evolución del código.
-* **Artefacto:** Arquitectura general y especificaciones del sistema.
+* **Fuente de estímulo:** Equipo de desarrollo de Trotamundos.
+* **Estímulo:** Requerimiento futuro de integrar otros medios de transporte.
+* **Entorno:** Fase de desarrollo. 
+* **Artefacto:** Arquitectura del sistema.
 * **Respuesta:** La arquitectura permite extender el dominio agregando nuevos módulos sin reestructurar el núcleo existente.
 * **Medida de Respuesta:** Alta trazabilidad del código y facilitación de evaluaciones futuras logradas mediante el uso de ADRs y desarrollo basado en contratos (Spec-driven).
 
 ### Usabilidad e Internacionalización
-* **Fuente:** Usuario / viajero operando la plataforma.
+* **Fuente de estímulo:** Usuario.
 * **Estímulo:** Uso del sistema en un mercado internacional desde un dispositivo móvil.
-* **Entorno:** Operación normal multiregión.
-* **Artefacto:** Interfaz de usuario (UI) y componentes nativos.
+* **Entorno:** Operación normal.
+* **Artefacto:** Interfaz de usuario.
 * **Respuesta:** El sistema adapta su operación a la región y aprovecha los recursos de hardware del dispositivo.
-* **Medida de Respuesta:** Operación arquitectónicamente preparada para el mercado internacional, brindando una interfaz rica que explota capacidades nativas como el GPS en móviles.
+* **Medida de Respuesta:** Operación arquitectónicamente preparada para el mercado internacional, brindando una interfaz que utiliza capacidades nativas.
