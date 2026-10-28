@@ -60,7 +60,6 @@ C. Táctica de Interoperabilidad y Modifiabilidad
 En este paso capturamos la representación visual de la estructura creada y registramos las decisiones importantes para facilitar su análisis y construcción futura.
 
 ### Vista de Módulos 
-Esta vista muestra la estructura estática del sistema, ilustrando cómo el software de Trotamundos se descompone lógicamente en módulos o unidades de implementación independientes, sin detallar sus protocolos de comunicación en tiempo de ejecución:
 
 ```mermaid
 flowchart TD
@@ -79,7 +78,7 @@ flowchart TD
     CapaIntegracion --> ModCorreo["Módulo de Ingesta de Correo"]
     CapaIntegracion --> ModConectores["Módulo de Conectores de Proveedores"]
 ```
-### Boceto de la Vista de Componentes y Conectores
+### Vista de Componentes y Conectores
 
 ```mermaid
 flowchart TD
