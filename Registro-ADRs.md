@@ -36,6 +36,6 @@ La opción seleccionada (Microservicios y Eventos) permite aplicar tácticas de 
 * **Centralización de contratos:** El API Gateway simplifica el consumo unificado para los equipos de frontend (Web y Móvil).
 
 **Negativas:**
-* **Aumenta la complejidad operacional y de infraestructura:** Se deben mantener, desplegar y monitorear nuevos componentes críticos (el *message broker* y el API Gateway), requiriendo trazabilidad distribuida.
+* **Aumenta la complejidad operacional y de infraestructura:** Se deben mantener, desplegar y monitorear nuevos componentes críticos (el message broker y el API Gateway), requiriendo trazabilidad distribuida.
 * **Consistencia Eventual:** La consistencia de los datos entre el escaneo de un correo y su aparición en el panel se vuelve eventual (asincrónica) y no inmediata, lo que requiere un manejo adecuado en la interfaz de usuario.
 * **Latencia de red:** La comunicación entre microservicios introduce latencia interna adicional frente a las llamadas en memoria de un monolito.
