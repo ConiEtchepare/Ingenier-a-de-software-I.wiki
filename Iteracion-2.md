@@ -29,7 +29,6 @@ C. Tácticas de Performance
 * **Maintain Multiple Copies of Computations:** Se desplegarán varias instancias (réplicas) del servicio extractor para procesar grandes volúmenes de correos de forma simultánea, absorbiendo los picos de carga y garantizando la frescura de 5 minutos.
 
 ## Paso 5: Instanciación de los Conceptos de Diseño
-Se instancian los submódulos internos para los elementos seleccionados, alineados estrictamente con las tácticas elegidas:
 
 ### Instanciación y Asignación de Responsabilidades
 * **Gestor de Autorización:** Responsable del flujo de consentimiento, almacenamiento seguro y rotación/refresco automático de tokens.
