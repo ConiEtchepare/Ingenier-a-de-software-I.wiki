@@ -109,3 +109,18 @@ flowchart TD
 Para documentar la justificación detrás de las decisiones arquitectónicas tomadas, utilizamos explícitamente ADR para preservar el contexto de las decisiones.
 Las resoluciones clave de esta iteración se registran bajo este formato:
 * **ADR-01:** Adopción de la Arquitectura de Microservicios orientados a Eventos con API Gateway.
+
+## Paso 7: Evaluación de Diseño
+En este paso, se analiza el diseño parcial creado para verificar si aborda el objetivo establecido para la iteración y si mitiga los riesgos de mayor prioridad.
+
+### Análisis del Diseño contra los Impulsores Seleccionados
+
+* **CRN-01:** La Vista de Módulos define una división clara de responsabilidades, mientras que la Vista de C&C establece un patrón de Microservicios orientados a Eventos para la ejecución.
+* **QA-03:** Se aplicaron las tácticas Increase Resources y Manage Resource Demand. El procesamiento asincrónico mediante el Bus de Eventos difiere la carga pesada, permitiendo absorber picos masivos de usuarios sin colapsar el núcleo del sistema.
+* **QA-02:** Mediante tácticas las de aislamiento Graceful Degradation y Removal from Service en los Conectores de Proveedores, se aísla al sistema central de las caídas de las APIs de terceros, garantizando el acceso continuo al panel.
+* **CON-03:** El uso de un API Gateway (táctica Use an Intermediary) unifica el consumo mediante contratos REST estandarizados (Spec-Driven), aislando la complejidad del backend y sirviendo a la Web y a la App Móvil. 
+
+### Revisión del Objetivo de la Iteración y Propósito del Diseño
+* **Logro del objetivo de la iteración:** El diseño actual es "lo suficientemente bueno" para satisfacer los factores críticos de la estructura global, abordando exitosamente los drivers de mayor prioridad (alta concurrencia y tolerancia a fallos externos).
+* **Evaluación del propósito de diseño:** Aunque la estructura base de Trotamundos está definida, el diseño de la arquitectura no está terminado. El nivel de abstracción de la Vista de Módulos requiere mayor refinamiento interno para mitigar riesgos técnicos específicos de los componentes más complejos.
+* **Decisión de continuidad:** Es necesario iterar. Se procederá con una Iteración 2 enfocada en refinar el módulo de "Ingesta de Correos", detallando la lógica de autorización delegada y la integración de APIs, para abordar los drivers pendientes de Seguridad (QA-05)y Privacidad de Correo (CON-02).
