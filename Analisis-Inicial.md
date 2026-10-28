@@ -118,8 +118,6 @@ flowchart TD
 
 ## Preocupaciones Arquitectónicas (Concerns)
 
-## 5. Preocupaciones Arquitectónicas (Concerns)
-
 * **CRN-01 - Estructura Base del Sistema:** Definir el patrón arquitectónico principal que organice los componentes y permita escalar el software de forma independiente.
 * **CRN-02 - Resiliencia ante APIs Externas:** Diseñar mecanismos de aislamiento para evitar que fallas en aerolíneas o correos afecten el panel central.
 * **CRN-03 - Gestión Segura de Delegación:** Definir el almacenamiento y refresco seguro de tokens de acceso para el escaneo de correos, preservando la privacidad del usuario.
