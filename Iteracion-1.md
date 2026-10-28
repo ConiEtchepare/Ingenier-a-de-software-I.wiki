@@ -62,9 +62,9 @@ En este paso capturamos la representación visual de la estructura creada y regi
 ### Boceto de la Vista de Componentes y Conectores (Nivel 1)
 
 ```mermaid
-graph TD
-    ClientWeb["Cliente Web"] -->|HTTPS / REST (Spec-Driven)| Gateway["API Gateway"]
-    ClientApp["Aplicación Móvil"] -->|HTTPS / REST (Spec-Driven)| Gateway
+flowchart TD
+    ClientWeb["Cliente Web"] -- "HTTPS / REST (Spec-Driven)" --> Gateway["API Gateway"]
+    ClientApp["Aplicación Móvil"] -- "HTTPS / REST (Spec-Driven)" --> Gateway
 
     subgraph "Backend Central (Microservicios)"
         Gateway --> AuthSvc["Servicio de Usuarios y Autenticación"]
@@ -72,15 +72,15 @@ graph TD
         
         TripSvc --> EventBus(("Bus de Eventos (Broker Asincrónico)"))
         
-        EmailSvc["Servicio de Ingesta de Correos"] -->|Eventos estandarizados| EventBus
-        ProviderSvc["Conectores de Proveedores de Viajes"] -->|Eventos estandarizados| EventBus
+        EmailSvc["Servicio de Ingesta de Correos"] -- "Eventos estandarizados" --> EventBus
+        ProviderSvc["Conectores de Proveedores de Viajes"] -- "Eventos estandarizados" --> EventBus
         
-        EventBus -->|Suscripción| TripSvc
-        EventBus -->|Suscripción| AnalyticsSvc["Procesador de Datos Analíticos"]
+        EventBus -- "Suscripción" --> TripSvc
+        EventBus -- "Suscripción" --> AnalyticsSvc["Procesador de Datos Analíticos"]
     end
 
     subgraph "Sistemas Externos"
-        EmailSvc <-->|Autorización estándar y APIs| ExternalEmail["Servicios de Correo"]
-        ProviderSvc <-->|APIs REST Estándar| ExternalTravel["APIs de Proveedores"]
+        EmailSvc <-->|"Autorización estándar y APIs"| ExternalEmail["Servicios de Correo"]
+        ProviderSvc <-->|"APIs REST Estándar"| ExternalTravel["APIs de Proveedores"]
         AnalyticsSvc --> DataTeam["Equipo de Datos Interno"]
     end
