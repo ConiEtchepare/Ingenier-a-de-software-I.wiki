@@ -1,6 +1,7 @@
-# ADR-01: Adopción de la Arquitectura de Microservicios orientados a Eventos con API Gateway
+## ADR-01: Adopción de la Arquitectura de Microservicios orientados a Eventos con API Gateway
 
-### Estado: Aceptado.
+### Estado
+Aceptado.
 
 ### Contexto y Problema 
 El sistema "Trotamundos" se desarrollará desde cero para gestionar los itinerarios de viaje de una base proyectada de 15 millones de cuentas, con 2 millones de usuarios activos semanales. El sistema depende fuertemente de integraciones con plataformas de terceros que poseen tiempos de respuesta variables y son propensos a caídas.
