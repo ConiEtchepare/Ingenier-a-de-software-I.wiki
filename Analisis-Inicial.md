@@ -43,6 +43,13 @@ flowchart TD
 
 ## Requerimientos Funcionales
 
+* *Procesamiento de Correo:* Búsqueda y escaneo para agregar reservas automáticamente.
+* *Filtros y Whitelists:* Creación de listas de remitentes seguros.
+* *Integración con Terceros:* Conexión vía APIs estándar con intercambios de viajes para obtener detalles y actualizaciones.
+* *Gestión Manual:* Capacidad de agregar, actualizar o eliminar reservas manualmente.
+* *Ciclo de Vida del Viaje:* Agrupación de elementos por viaje y archivado automático al finalizar.
+* *Resolución de Problemas:* Integración con la agencia de viajes preferida del usuario.
+* *Analítica de Datos:* Recopilación de datos para consultas analíticas pesadas del equipo de datos.
 
 ## Drivers Arquitectónicos Inmutables
 
