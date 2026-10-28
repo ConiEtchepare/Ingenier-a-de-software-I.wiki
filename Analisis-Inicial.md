@@ -115,3 +115,13 @@ flowchart TD
 * **Acceso y privacidad de correo:** El escaneo de correos para extraer itinerarios depende del acceso autorizado mediante mecanismos de autenticación y delegación de permisos de terceros.
 * **Soporte Multi-Plataforma:** La arquitectura del backend debe exponer contratos e interfaces reutilizables para clientes Web y clientes Móviles con soporte de capacidades nativas.
 * **Despliegue Multiregión:** La infraestructura y la capa de datos deben estar preparadas para operar en un entorno distribuido globalmente para mantener baja latencia en distintos países.
+
+## Preocupaciones Arquitectónicas (Concerns)
+
+## 5. Preocupaciones Arquitectónicas (Concerns)
+
+* **CRN-01 - Estructura Base del Sistema:** Definir el patrón arquitectónico principal que organice los componentes y permita escalar el software de forma independiente.
+* **CRN-02 - Resiliencia ante APIs Externas:** Diseñar mecanismos de aislamiento para evitar que fallas en aerolíneas o correos afecten el panel central.
+* **CRN-03 - Gestión Segura de Delegación:** Definir el almacenamiento y refresco seguro de tokens de acceso para el escaneo de correos, preservando la privacidad del usuario.
+* **CRN-04 - Observabilidad y Monitoreo:** Implementar trazabilidad distribuida para detectar interrupciones de forma preventiva y no superar el máximo de 5 minutos de inactividad mensual. 
+* **CRN-05 - Aislamiento de Carga Analítica:** Separar el procesamiento de consultas pesadas del Equipo de Datos para evitar degradar los tiempos de respuesta del cliente web/móvil.
