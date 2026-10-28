@@ -78,7 +78,7 @@ flowchart TD
     Trotamundos --> CapaIntegracion["Módulos de Integración Externa"]
     CapaIntegracion --> ModCorreo["Módulo de Ingesta de Correo"]
     CapaIntegracion --> ModConectores["Módulo de Conectores de Proveedores"]
-
+```
 ### Boceto de la Vista de Componentes y Conectores
 
 ```mermaid
@@ -104,7 +104,7 @@ flowchart TD
         ProviderSvc <-->|"APIs REST Estándar"| ExternalTravel["APIs de Proveedores"]
         AnalyticsSvc --> DataTeam["Equipo de Datos Interno"]
     end
-
+```
 ### Registro de Decisiones de Diseño 
 Para documentar la justificación detrás de las decisiones arquitectónicas tomadas, utilizamos explícitamente ADR para preservar el contexto de las decisiones.
 Las resoluciones clave de esta iteración se registran bajo este formato:
