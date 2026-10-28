@@ -38,3 +38,19 @@ B. Tácticas de Disponibilidad
 
 C. Táctica de Interoperabilidad y Modifiabilidad
 * **Use an Intermediary:** Implementación de adaptadores/conectores como capa intermedia para aislar los modelos de datos internos de las diferencias de las APIs de terceros.
+
+## Paso 5: Instanciación de los Conceptos de Diseño
+
+### Instanciación y Asignación de Responsabilidades:
+* **API Gateway (Puerta de Enlace de API):** Punto único de entrada al sistema. Asigna responsabilidades de ruteo, autenticación perimetral, terminación SSL, limitación de tasa (throttling) y adaptación de formatos de datos para los clientes Web y la Aplicación Móvil.
+* **Servicio de Usuarios y Autenticación: Gestión de identidades, perfiles de usuario y almacenamiento seguro de tokens de autorización.
+* **Servicio Central de Itinerarios y Viajes:** Módulo principal del dominio para la consolidación de viajes, estado de reservas y listas de remitentes seguros (whitelists).
+* **Servicio de Ingesta de Correos:** Componente asincrónico dedicado exclusivamente al sondeo, escaneo y extracción automática de reservas desde las casillas de correo electrónico.
+* **Conectores de Proveedores de Viajes:** Capa de adaptadores aislados encargada de traducir los contratos heterogéneos de aerolíneas, hoteles y empresas de transporte hacia los modelos de datos internos del sistema.
+* **Bus de Eventos:** Infraestructura de mensajería (Publicación/Suscripción) para la distribución desacoplada de eventos de dominio entre componentes.
+* **Procesador de Datos Analíticos:** Consumidor en segundo plano que procesa y deriva métricas y tendencias hacia el Equipo de Datos.
+
+### Definición de Interfaces y Contratos:
+* Clientes <-> API Gateway: Protocolo HTTPS / REST definido mediante contratos de especificación formales (cumpliendo el enfoque Spec-Driven).
+* Servicios <-> Bus de Eventos: Publicación y suscripción asincrónica mediante esquemas de eventos de datos estandarizados.
+* Conectores <-> APIs Externas: Conexiones salientes HTTPS utilizando credenciales y delegación de permisos mediante protocolos estándar de autorización.
