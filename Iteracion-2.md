@@ -27,3 +27,10 @@ B. Tácticas de Interoperabilidad
 C. Tácticas de Performance
 * **Introduce Concurrency:** Se implementará un Worker Pool (conjunto de hilos concurrentes) para procesar múltiples correos en paralelo, reduciendo drásticamente el tiempo de ejecución frente a un procesamiento secuencial.
 * **Maintain Multiple Copies of Computations:** Se desplegarán varias instancias (réplicas) del servicio extractor para procesar grandes volúmenes de correos de forma simultánea, absorbiendo los picos de carga y garantizando la frescura de 5 minutos.
+
+## Paso 5: Instanciación de los Conceptos de Diseño
+Se instancian los submódulos internos para los elementos seleccionados, alineados estrictamente con las tácticas elegidas:
+
+* **Gestor de Autorización:** Responsable del flujo de consentimiento, almacenamiento seguro y rotación/refresco automático de tokens.
+* **Pool de Sondeo Concurrente:** Conjunto de hilos concurrentes que consultan activamente las casillas de correo, aplicando la táctica Introduce Concurrency para procesar múltiples cuentas en paralelo y asegurar el SLA de 5 minutos.
+* **Extractor y Traductor:** Submódulo sin estado, desplegado en múltiples instancias, que extrae entidades de los correos/APIs y traduce los formatos propietarios al esquema de eventos estandarizado del sistema.
