@@ -31,6 +31,13 @@ C. Tácticas de Performance
 ## Paso 5: Instanciación de los Conceptos de Diseño
 Se instancian los submódulos internos para los elementos seleccionados, alineados estrictamente con las tácticas elegidas:
 
+### Instanciación y Asignación de Responsabilidades
 * **Gestor de Autorización:** Responsable del flujo de consentimiento, almacenamiento seguro y rotación/refresco automático de tokens.
 * **Pool de Sondeo Concurrente:** Conjunto de hilos concurrentes que consultan activamente las casillas de correo, aplicando la táctica Introduce Concurrency para procesar múltiples cuentas en paralelo y asegurar el SLA de 5 minutos.
 * **Extractor y Traductor:** Submódulo sin estado, desplegado en múltiples instancias, que extrae entidades de los correos/APIs y traduce los formatos propietarios al esquema de eventos estandarizado del sistema.
+
+### Definición de Interfaces
+Se definen los contratos para la comunicación de estos nuevos módulos:
+* Gestor de Autorización <-> Pool de Sondeo: Interfaz en memoria (llamadas a métodos internos o paso de variables) donde el Gestor provee el Token de Acceso válido para que el Pool pueda operar.
+* Pool / Adaptadores <-> APIs de Terceros: Conexiones HTTP salientes estrictamente gobernadas por OAuth 2.0 para correos, y tokens de API (API Keys) para aerolíneas.
+* Extractor <-> Bus de Eventos: Interfaz asincrónica de publicación donde el Extractor empuja mensajes estructurados hacia el Message Broker.
