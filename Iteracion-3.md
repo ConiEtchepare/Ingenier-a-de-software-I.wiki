@@ -40,3 +40,48 @@ C. Tácticas de Modificabilidad
 * Motor de Consultas <-> Caché en Memoria: Interfaz en memoria de muy baja latencia mediante protocolo binario/TCP.
 * Motor de Consultas <-> Base de Datos Transaccional: Consultas de lectura directa vía SQL/NoSQL únicamente cuando ocurre un fallo de caché.
 * Base de Datos Transaccional <-> Almacén de Analítica: Mecanismo de replicación asincrónica para no impactar las escrituras transaccionales.
+
+## Paso 6: Dibujo de Vistas y Documentación de Decisiones de Diseño
+### Vista de Módulos (Descomposición Estática - Nivel 2)
+```mermaid
+flowchart TD
+    ServicioCentral["Servicio Central de Itinerarios (Nivel 1)"]
+    
+    ServicioCentral --> ModConsultas["Módulo Motor de Consultas (Lectura)"]
+    ServicioCentral --> ModPersistencia["Módulo de Persistencia y Caché"]
+    ServicioCentral --> ModI18n["Módulo Gestor de Internacionalización (i18n)"]
+
+    ModPersistencia --> SubCache["Submódulo Caché en Memoria"]
+    ModPersistencia --> SubOLTP["Submódulo Almacén Transaccional (OLTP)"]
+    ModPersistencia --> SubOLAP["Submódulo Almacén Analítico (OLAP)"]
+```
+### Vista de Componentes y Conectores
+```mermaid
+flowchart TD
+    Cliente["Cliente Web / Móvil"]
+    
+    subgraph "Distribución Estática"
+        CDN["Red de Distribución de Contenido (CDN)"]
+    end
+
+    subgraph "Servicio Central de Itinerarios"
+        MotorLectura["Motor de Consultas"]
+        GestorI18n["Gestor i18n"]
+    end
+
+    subgraph "Capa de Datos"
+        CacheMemoria["Caché en Memoria"]
+        BDTransaccional["Base de Datos Principal (OLTP)"]
+        BDAnalitica["Réplica de Analítica (OLAP)"]
+    end
+
+    %% Relaciones de Tiempo de Ejecución
+    Cliente <-->|"1. Carga de interfaz y traducciones (FCP 1,4 s)"| CDN
+    Cliente <-->|"2. Petición de itinerario"| MotorLectura
+    
+    MotorLectura <-->|"3. Consulta rápida (< 800 ms)"| CacheMemoria
+    MotorLectura <-->|"4. Fallo de caché (Lectura directa)"| BDTransaccional
+    
+    BDTransaccional -- "5. Replicación asincrónica" --> BDAnalitica
+    GestorI18n <-->|"Inyección de textos"| MotorLectura
+```
