@@ -85,4 +85,14 @@ flowchart TD
 ### Revisión del Objetivo de la Iteración y Propósito del Diseño
 * **Logro del objetivo de la iteración:** Se ha integrado la funcionalidad requerida garantizando el crecimiento comercial sin fricción técnica.
 * **Evaluación del propósito de diseño:** Tras 4 iteraciones, el diseño aborda todos los impulsores arquitectónicos primarios basándose en tácticas estandarizadas.
-* **Decisión de continuidad:** El diseño de la arquitectura general se considera completo y estable. No se requieren iteraciones adicionales.
+* **Decisión de continuidad:** El diseño de la arquitectura general se considera completo y estable. No se requieren iteraciones adicionales. Aunque las primeras iteraciones de diseño fueron impulsadas principalmente por Atributos de Calidad (QA) para definir la estructura, seguridad y performance del sistema, todos los Requerimientos Funcionales Primarios (RF) han sido asignados y resueltos por los módulos resultantes de la arquitectura:
+
+| ID | Requerimiento Funcional | Resolución Arquitectónica (Módulo / Iteración) |
+| :--- | :--- | :--- |
+| **RF-01** | Procesamiento de Correo | Resuelto en la **Iteración 2**. Responsabilidad asignada al *Submódulo Extractor de Entidades (Parser)*, el cual escanea y extrae los datos utilizando los tokens de OAuth. |
+| **RF-02** | Filtros y Whitelists | Resuelto en la **Iteración 2**. Responsabilidad encapsulada dentro del *Servicio de Ingesta de Correos*, que descarta mensajes no deseados antes de publicarlos en el Bus de Eventos. |
+| **RF-03** | Integración con Terceros | Resuelto en la **Iteración 2**. Satisfecho mediante la instanciación de los *Adaptadores de APIs (Intermediarios)* que unifican los formatos de aerolíneas y hoteles. |
+| **RF-04** | Gestión Manual | Resuelto en la **Iteración 1 y 4**. El *API Gateway* expone los endpoints estándar para que los usuarios realicen operaciones CRUD directamente sobre el *Submódulo Core de Itinerarios*. |
+| **RF-05** | Ciclo de Vida del Viaje | Resuelto en la **Iteración 1 y 3**. El *Servicio Central de Itinerarios* maneja el agrupamiento lógico, y la *Base de Datos Transaccional* actualiza el estado (archivado) basándose en las fechas del viaje. |
+| **RF-06** | Resolución de Problemas | Resuelto en la **Iteración 4** como impulsor principal. Satisfecho mediante el *Enrutador de Agencias* y sus adaptadores de salida. |
+| **RF-07** | Analítica de Datos | Resuelto en la **Iteración 3**. La responsabilidad de ejecutar consultas analíticas masivas fue derivada a la *Réplica de Analítica (OLAP)* para no penalizar el sistema. |
