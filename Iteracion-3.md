@@ -16,6 +16,8 @@ De la arquitectura base definida en la Iteración 1, seleccionamos los siguiente
 
 ## Paso 4: Identificación y Selección de los Conceptos de Diseño
 
+### Tácticas de atributos de calidad
+
 A. Tácticas de Performance 
 * **Maintain Multiple Copies of Data:** Implementación de una capa de Caché en Memoria para almacenar los itinerarios leídos con frecuencia. Esto reduce el acceso a disco y garantiza tiempos de respuesta inferiores a los 800 ms.
 * **Reduce Computational Overhead:** Distribución de archivos estáticos de traducción e interfaz a través de una Red de Distribución de Contenido (CDN) cercana al usuario final, acelerando el FCP a 1,4 segundos.
