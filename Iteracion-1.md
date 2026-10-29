@@ -114,10 +114,12 @@ En este paso, se analiza el diseño parcial creado para verificar si aborda el o
 
 ### Análisis del Diseño contra los Impulsores Seleccionados
 
-* **CRN-01:** La Vista de Módulos define una división clara de responsabilidades, mientras que la Vista de C&C establece un patrón de Microservicios orientados a Eventos para la ejecución.
-* **QA-03:** Se aplicaron las tácticas Increase Resources y Manage Resource Demand. El procesamiento asincrónico mediante el Bus de Eventos difiere la carga pesada, permitiendo absorber picos masivos de usuarios sin colapsar el núcleo del sistema.
-* **QA-02:** Mediante tácticas las de aislamiento Graceful Degradation y Removal from Service en los Conectores de Proveedores, se aísla al sistema central de las caídas de las APIs de terceros, garantizando el acceso continuo al panel.
-* **CON-03:** El uso de un API Gateway (táctica Use an Intermediary) unifica el consumo mediante contratos REST estandarizados (Spec-Driven), aislando la complejidad del backend y sirviendo a la Web y a la App Móvil. 
+| Impulsor Seleccionado | Estado | Justificación Arquitectónica y Tácticas |
+| :--- | :--- | :--- |
+| **CRN-01** | Conseguido | La Vista de Módulos define una división clara de responsabilidades, mientras que la Vista de C&C establece un patrón de Microservicios orientados a Eventos para la ejecución. |
+| **QA-03** | Conseguido | Se aplicaron las tácticas Increase Resources y Manage Resource Demand. El procesamiento asincrónico mediante el Bus de Eventos difiere la carga pesada, permitiendo absorber picos masivos de usuarios sin colapsar el núcleo del sistema. |
+| **QA-02** | Conseguido | Mediante las tácticas de aislamiento Graceful Degradation y Removal from Service en los Conectores de Proveedores, se aísla al sistema central de las caídas de las APIs de terceros, garantizando el acceso continuo al panel. |
+| **CON-03** | Conseguido | El uso de un API Gateway (táctica Use an Intermediary) unifica el consumo mediante contratos REST estandarizados (Spec-Driven), aislando la complejidad del backend y sirviendo a la Web y a la App Móvil. |
 
 ### Revisión del Objetivo de la Iteración y Propósito del Diseño
 * **Logro del objetivo de la iteración:** El diseño actual es "lo suficientemente bueno" para satisfacer los factores críticos de la estructura global, abordando exitosamente los drivers de mayor prioridad (alta concurrencia y tolerancia a fallos externos).
