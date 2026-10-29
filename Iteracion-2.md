@@ -1,5 +1,7 @@
 # Iteración 2: Refinamiento de Integraciones Externas y Seguridad
 
+En esta segunda iteración, el diseño realiza una descomposición sobre los componentes periféricos de integración definidos en la Iteración 1. El objetivo principal es resolver de manera táctica los mecanismos de delegación de autorización segura para el acceso a las casillas de correo de los usuarios, así como la estandarización e interoperabilidad de las estructuras de datos heterogéneas provenientes de múltiples APIs de terceros.
+
 ## Paso 2: Establecimiento del Objetivo de la Iteración 
 * **Objetivo de la iteración:** Diseñar el mecanismo seguro de autorización y estandarización de datos para la integración con servicios de terceros. 
 * **Impulsores seleccionados:**
