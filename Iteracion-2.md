@@ -87,8 +87,10 @@ Las resoluciones clave de esta iteración, que mitigan los riesgos de privacidad
 
 ### Análisis del Diseño contra los Impulsores Seleccionados
 
-* **CON-02 y QA-05:** La arquitectura integra un Gestor de Autorización que implementa OAuth 2.0 y restringe el alcance, permitiendo la lectura de datos sin solicitar ni almacenar las contraseñas de los usuarios.
-* **QA-04:** La implementación de Conectores dedicados actúa como una capa anticorrupción, traduciendo los contratos de datos heterogéneos de múltiples APIs (aerolíneas, hoteles) al formato estándar de eventos de Trotamundos.
+| Impulsor Seleccionado | Estado | Justificación Arquitectónica y Tácticas |
+| :--- | :--- | :--- |
+| **CON-02 y QA-05** | Conseguido | La arquitectura integra un Gestor de Autorización que implementa OAuth 2.0 y restringe el alcance, permitiendo la lectura de datos sin solicitar ni almacenar las contraseñas de los usuarios. |
+| **QA-04** | Conseguido | La implementación de Conectores dedicados actúa como una capa anticorrupción, traduciendo los contratos de datos heterogéneos de múltiples APIs (aerolíneas, hoteles) al formato estándar de eventos de Trotamundos. |
 
 ### Revisión del Objetivo de la Iteración y Propósito del Diseño
 * **Logro del objetivo de la iteración:** El diseño parcial resuelve de manera táctica la interacción segura con proveedores externos y garantiza la estandarización de los datos entrantes.
