@@ -25,3 +25,18 @@ B. Tácticas para el Aislamiento Analítico (Performance y Disponibilidad)
 
 C. Tácticas de Modificabilidad
 * **Parameterize Data:** Desacople de las cadenas de texto del código fuente mediante diccionarios de internacionalización (archivos JSON/i18n) cargados dinámicamente según la preferencia del usuario.
+
+## Paso 5: Instanciación de los Conceptos de Diseño
+
+### Instanciación y Asignación de Responsabilidades
+* **Motor de Consultas de Itinerarios:** Submódulo dentro del Servicio Central responsable de recibir las peticiones de lectura, verificar la presencia de datos en la caché y armar la respuesta optimizada para el cliente.
+* **Caché en Memoria:** Componente de almacenamiento clave-valor de alta velocidad que guarda los itinerarios activos de los usuarios.
+* **Base de Datos Transaccional:** Almacén principal que garantiza la consistencia de los datos del itinerario.
+* **Almacén de Analítica:** Base de datos optimizada para lecturas pesadas y agregaciones, alimentada de forma asincrónica desde la base de datos transaccional.
+* **Gestor de Internacionalización:** Componente cliente/servidor encargado de inyectar las traducciones correspondientes desde la CDN según la configuración regional.
+
+### Definición de Interfaces
+* Cliente <-> CDN: Interfaz HTTP/HTTPS para la descarga de recursos estáticos y archivos de traducción i18n.
+* Motor de Consultas <-> Caché en Memoria: Interfaz en memoria de muy baja latencia mediante protocolo binario/TCP.
+* Motor de Consultas <-> Base de Datos Transaccional: Consultas de lectura directa vía SQL/NoSQL únicamente cuando ocurre un fallo de caché.
+* Base de Datos Transaccional <-> Almacén de Analítica: Mecanismo de replicación asincrónica para no impactar las escrituras transaccionales.
