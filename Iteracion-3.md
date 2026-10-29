@@ -85,3 +85,5 @@ flowchart TD
     BDTransaccional -- "5. Replicación asincrónica" --> BDAnalitica
     GestorI18n <-->|"Inyección de textos"| MotorLectura
 ```
+### Registro de Decisiones de Diseño
+* **ADR-03:** Estrategia de Caché Multinivel, Separación de Cargas OLTP/OLAP e Internacionalización basada en CDN.
