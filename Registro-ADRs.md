@@ -85,7 +85,7 @@ Respecto a la interoperabilidad, se descarta la integración directa en el Servi
 * **Mayor esfuerzo inicial de desarrollo:** Se requiere programar la infraestructura del Gestor OAuth y construir un adaptador por cada proveedor de viajes integrado.
 * **Dependencia de registros externos:** Requiere registrar y verificar la aplicación "Trotamundos" en las consolas de desarrolladores para que aprueben los permisos de OAuth.
 
-# ADR-03: Estrategia de Caché Multinivel, Separación de cargas OLTP/OLAP e Internacionalización basada en CDN
+## ADR-03: Estrategia de Caché Multinivel, Separación de cargas OLTP/OLAP e Internacionalización basada en CDN
 
 **Estado:** 
 Aceptado
