@@ -33,4 +33,41 @@ A. Tácticas de Modificabilidad:
 * Enrutador de Agencias <-> Registro de Agencias: Interfaz de lectura de configuración en tiempo de ejecución.
 * Enrutador / Adaptadores <-> APIs de Agencias: Llamadas HTTP/REST de salida.
 
+## Paso 6: Dibujo de Vistas y Decisiones de Diseño
 
+### Vista de Módulos
+```mermaid
+flowchart TD
+    ServicioCentral["Servicio Central de Itinerarios (Nivel 1)"]
+    
+    ServicioCentral --> ModCore["Submódulo Core Itinerarios (CRUD)"]
+    ServicioCentral --> ModDeriv["Submódulo Enrutador de Agencias"]
+
+    ModDeriv --> SubReg["Registro de Agencias (Configuración)"]
+    ModDeriv --> SubAdapt1["Adaptador Agencia A (Encapsulado)"]
+    ModDeriv --> SubAdapt2["Adaptador Agencia B (Encapsulado)"]
+```
+
+### Vista de Componentes y Conectores
+```mermaid
+flowchart TD
+    Cliente["Cliente Web / App"]
+    
+    subgraph "Lógica de Negocio (Servicio Central)"
+        Core["Instancia: Core de Itinerarios"]
+        Enrutador["Enrutador de Agencias"]
+        RegConfig[("Registro/Config (Runtime)")]
+        Adaptadores["Adaptadores de Salida"]
+    end
+    
+    %% Funcionalidad Derivación (RF-06)
+    Cliente -- "1. Solicitar soporte / Enviar a Agencia" --> Core
+    Core -- "2. Delega derivación" --> Enrutador
+    Enrutador <-->|"3. Lee URL activa (Defer Binding)"| RegConfig
+    Enrutador -- "4. Pasa datos estandarizados" --> Adaptadores
+    
+    %% Salida a Terceros
+    Adaptadores -- "5. POST HTTP (Datos traducidos)" --> APIAgencias["APIs de Agencias de Viaje"]
+```
+### Registro de Decisiones de Diseño
+* **ADR-04:** Desacoplamiento y Configuración Dinámica para la Integración con Agencias.
