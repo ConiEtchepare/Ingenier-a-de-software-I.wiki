@@ -69,7 +69,8 @@ El problema central es definir el mecanismo de integración que satisfaga los si
 ### Decisión 
 Implementaremos OAuth 2.0 como estándar exclusivo para el acceso a las casillas de correo de los usuarios, restringiendo los alcances a solo lectura. Además, construiremos una Capa Anticorrupción (Adaptadores) aislando la lógica de comunicación externa en conectores dedicados que actuarán como intermediarios entre los proveedores de viajes y el Bus de Eventos del sistema.
 
-### Justificación Se descarta absolutamente el almacenamiento de contraseñas de los usuarios debido a que viola normativas básicas de seguridad e incumple directamente la restricción CON-02 y QA-05. OAuth 2.0 mitiga el riesgo de filtración masiva de cuentas de correo en caso de una vulnerabilidad en Trotamundos.
+### Justificación 
+Se descarta absolutamente el almacenamiento de contraseñas de los usuarios debido a que viola normativas básicas de seguridad e incumple directamente la restricción CON-02 y QA-05. OAuth 2.0 mitiga el riesgo de filtración masiva de cuentas de correo en caso de una vulnerabilidad en Trotamundos.
 
 Respecto a la interoperabilidad, se descarta la integración directa en el Servicio Central porque acoplaría fuertemente la lógica de negocio a los esquemas externos. Si una aerolínea cambia su API, habría que modificar y redesplegar el núcleo del sistema. El uso de adaptadores asegura que los cambios externos solo afecten al conector específico, enviando siempre datos limpios y estandarizados al resto de la arquitectura.
 
