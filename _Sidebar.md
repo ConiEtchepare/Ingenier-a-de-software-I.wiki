@@ -8,9 +8,8 @@
 - [Iteración 3](Iteracion-3)
 - [Iteración 4](Iteracion-4)
 
-**Registro de Decisiones**
-- [Índice General de ADRs](Registro-ADRs)
-  - [ADR-01](ADR-01)
-  - [ADR-02](ADR-02)
-  - [ADR-03](ADR-03)
-  - [ADR-04](ADR-04)
+**Registro de Decisiones ADRs**
+- [ADR-01](ADR-01)
+- [ADR-02](ADR-02)
+- [ADR-03](ADR-03)
+- [ADR-04](ADR-04)
