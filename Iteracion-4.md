@@ -13,7 +13,6 @@ De la arquitectura general, continuamos refinando la capa de lógica de negocio 
 * Lógica de Derivación (Agencias).
 
 ## Paso 4: Elegir uno o más conceptos de diseño que satisfagan los impulsores seleccionados
-Para garantizar que el código se mantenga limpio y evolucionable (QA-06), aplicamos las siguientes tácticas de Modificabilidad:
 
 ### Tácticas de atributos de calidad 
 
@@ -21,5 +20,17 @@ A. Tácticas de Modificabilidad:
 * **Split Module:** Dividir el módulo del Servicio Central para separar la responsabilidad de la derivación a agencias del resto de las operaciones CRUD de los itinerarios.
 * **Encapsulate:** Encapsular los formatos de datos propietarios y las reglas específicas de cada agencia de viajes detrás de adaptadores, aislando al núcleo del sistema de los cambios externos.
 * **Configuration-Time Binding / Resource Files:** En lugar de establecer las URLs de los endpoints en el código, los datos de conexión de las agencias se leerán desde un archivo de recursos o de configuración externa. Esto permite agregar nuevas agencias modificando solo un archivo, sin redesplegar el sistema.
+
+## Paso 5: Instanciación de los Componentes de Diseño
+
+### Instanciación y Asignación de Responsabilidades
+* **Enrutador de Agencias:** Componente nacido de aplicar la táctica Split Module, responsable exclusivamente de recibir la orden de derivación y coordinar el envío.
+* **Registro de Agencias:** Archivo de recursos que contiene las URLs, credenciales y mapeos activos de las agencias de viaje asociadas.
+* **Adaptadores de Salida:** Componentes instanciados para encapsular la lógica. Toman el itinerario y lo traducen al formato específico que espera la API de la agencia seleccionada.
+
+### Definición de Interfaces
+* Núcleo de Itinerarios <-> Enrutador de Agencias: Invocación interna DerivarItinerario(idViaje, idAgencia).
+* Enrutador de Agencias <-> Registro de Agencias: Interfaz de lectura de configuración en tiempo de ejecución.
+* Enrutador / Adaptadores <-> APIs de Agencias: Llamadas HTTP/REST de salida.
 
 
