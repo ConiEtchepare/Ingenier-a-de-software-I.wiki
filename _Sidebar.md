@@ -10,7 +10,7 @@
 
 **Registro de Decisiones**
 - [Índice General de ADRs](Registro-ADRs)
-  - [ADR-01: Microservicios y Bus de Eventos](ADR-01)
-  - [ADR-02: OAuth 2.0 y Capa Anticorrupción](ADR-02)
-  - [ADR-03: Caché Multinivel, Réplica OLAP e i18n](ADR-03)
-  - [ADR-04: Desacoplamiento y Configuración Dinámica](ADR-04)
+  - [ADR-01](ADR-01)
+  - [ADR-02](ADR-02)
+  - [ADR-03](ADR-03)
+  - [ADR-04](ADR-04)
