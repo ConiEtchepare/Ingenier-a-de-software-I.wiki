@@ -8,3 +8,8 @@ En esta tercera iteración, el diseño hace un "zoom" sobre el núcleo del siste
     * QA-01: Garantizar un tiempo de respuesta de lectura de itinerarios menor a 800 ms y un First Contentful Paint (FCP) de 1,4 segundos al cargar la interfaz.
     * QA-07: Internacionalización. Soporte dinámico para presentar contenido y etiquetas en múltiples idiomas sin alterar la lógica de negocio.
     * CRN-05: Aislamiento de la analítica pesada. Las consultas de reportes masivos no deben penalizar la base de datos transaccional ni aumentar la latencia del usuario final.
+
+## Paso 3: Selección de los Elementos del Sistema a Refinar
+De la arquitectura base definida en la Iteración 1, seleccionamos los siguientes elementos para descomponerlos e instanciarlos en Nivel 2:
+* Servicio Central de Itinerarios
+* Capa de Persistencia y Datos (Base de Datos)
