@@ -124,26 +124,31 @@ Las resoluciones clave de esta iteración se registran de forma independiente po
 - ADR-08: Separación Modular (Split Module) y Configuración en Tiempo de Ejecución (Runtime Binding) para Alta de Agencias.
 - ADR-09: Encapsulamiento de Contratos de Agencias mediante Adaptadores de Salida Desacoplados.
 
-## Paso 7: Evolución del Diseño
+## Paso 7: Evaluación de Diseño
 
-### Análisis del Diseño contra los Impulsores Seleccionados
+### Análisis Cuantitativo contra los Impulsores Seleccionados
 
-| Impulsor Seleccionado | Estado | Justificación Arquitectónica y Tácticas |
-| :--- | :--- | :--- |
-| **QA-06** | Conseguido | El uso de Configuration-Time Binding y Resource Files permite agregar agencias de viaje sin alterar el código fuente principal. Las tácticas Split Module y Encapsulate evitan que el código central del itinerario se acople a la lógica de ruteo y a los formatos de terceros. |
-| **RF-06** | Conseguido | La arquitectura permite que el Enrutador de Agencias extraiga el itinerario y lo transmita de forma transparente hacia los sistemas externos de las agencias asociadas para la asistencia directa del usuario. |
+| Impulsor Seleccionado | Estado | Tácticas Aplicadas | Estimación Cuantitativa y Justificación | Trade-offs y Riesgos Pendientes |
+| :--- | :--- | :--- | :--- | :--- |
+| **QA-06** *(Evolucionabilidad e Incorporación de Convenios)* | **Conseguido** | *Split Module*, *Configuration-Time / Runtime Binding*, *Encapsulate* | **0 modificaciones y 0 redespliegues del Core** para dar de alta o actualizar endpoints de agencias compatibles con el esquema estándar (tiempo operativo estimado **$< 15\text{ minutos}$** vía actualización del *Registro*). Si una agencia exige un formato propietario inédito, el cambio queda aislado en un único *Adaptador de Salida* sin impactar las operaciones CRUD. | Requiere validación estricta de esquemas en el *Registro de Agencias* para evitar errores de configuración en caliente (*runtime*). |
+| **RF-06** *(Integración con Agencia Preferida)* | **Conseguido** | *Encapsulate* (Adaptadores de Salida), *Split Module* | El flujo completo de derivación (consulta al registro en caché $\le 2\text{ ms}$ + traducción del itinerario $\le 10\text{ ms}$ + envío POST HTTPS saliente) se ejecuta de forma aislada del flujo de lectura principal, permitiendo transmitir el **100% de los datos consolidados del viaje** a la agencia elegida por el usuario. | La confirmación final queda sujeta a la disponibilidad de la API receptora de la agencia externa. |
 
-### Revisión del Objetivo de la Iteración y Propósito del Diseño
-* **Logro del objetivo de la iteración:** Se ha integrado la funcionalidad requerida garantizando el crecimiento comercial sin fricción técnica.
-* **Evaluación del propósito de diseño:** Tras 4 iteraciones, el diseño aborda todos los impulsores arquitectónicos primarios basándose en tácticas estandarizadas.
-* **Decisión de continuidad:** El diseño de la arquitectura general se considera completo y estable. No se requieren iteraciones adicionales. Aunque las primeras iteraciones de diseño fueron impulsadas principalmente por Atributos de Calidad (QA) para definir la estructura, seguridad y performance del sistema, todos los Requerimientos Funcionales Primarios (RF) han sido asignados y resueltos por los módulos resultantes de la arquitectura:
+### Revisión del Objetivo y Decisión de Continuidad
+
+| Dimensión | Evaluación |
+| :--- | :--- |
+| **Logro del objetivo de la iteración** | **Conseguido.** Se integró la derivación hacia agencias de viaje garantizando crecimiento comercial y alta de nuevos convenios sin fricción ni acoplamiento sobre el núcleo del sistema. |
+| **Evaluación del propósito de diseño** | **Arquitectura completa y estable.** Tras 4 iteraciones, el diseño satisface todos los impulsores arquitectónicos primarios (Atributos de Calidad, Restricciones, Preocupaciones y Requerimientos Funcionales) mediante tácticas y patrones estandarizados. |
+| **Decisión de continuidad** | **Finalizar el ciclo ADD.** No se requieren iteraciones adicionales; todos los Requerimientos Funcionales Primarios (`RF-01` a `RF-07`) cuentan con asignación arquitectónica verificada. |
+
+### Trazabilidad Final de Requerimientos Funcionales Primarios
 
 | ID | Requerimiento Funcional | Resolución Arquitectónica (Módulo / Iteración) |
 | :--- | :--- | :--- |
-| **RF-01** | Procesamiento de Correo | Resuelto en la **Iteración 2**. Responsabilidad asignada al *Submódulo Extractor de Entidades (Parser)*, el cual escanea y extrae los datos utilizando los tokens de OAuth. |
+| **RF-01** | Procesamiento de Correo | Resuelto en la **Iteración 2**. Responsabilidad asignada al *Submódulo Extractor de Entidades (Parser)*, el cual escanea y extrae los datos utilizando los tokens de OAuth 2.0. |
 | **RF-02** | Filtros y Whitelists | Resuelto en la **Iteración 2**. Responsabilidad encapsulada dentro del *Servicio de Ingesta de Correos*, que descarta mensajes no deseados antes de publicarlos en el Bus de Eventos. |
 | **RF-03** | Integración con Terceros | Resuelto en la **Iteración 2**. Satisfecho mediante la instanciación de los *Adaptadores de APIs (Intermediarios)* que unifican los formatos de aerolíneas y hoteles. |
 | **RF-04** | Gestión Manual | Resuelto en la **Iteración 1 y 4**. El *API Gateway* expone los endpoints estándar para que los usuarios realicen operaciones CRUD directamente sobre el *Submódulo Core de Itinerarios*. |
 | **RF-05** | Ciclo de Vida del Viaje | Resuelto en la **Iteración 1 y 3**. El *Servicio Central de Itinerarios* maneja el agrupamiento lógico, y la *Base de Datos Transaccional* actualiza el estado (archivado) basándose en las fechas del viaje. |
-| **RF-06** | Resolución de Problemas | Resuelto en la **Iteración 4** como impulsor principal. Satisfecho mediante el *Enrutador de Agencias* y sus adaptadores de salida. |
-| **RF-07** | Analítica de Datos | Resuelto en la **Iteración 3**. La responsabilidad de ejecutar consultas analíticas masivas fue derivada a la *Réplica de Analítica (OLAP)* para no penalizar el sistema. |
+| **RF-06** | Resolución de Problemas (Agencias) | Resuelto en la **Iteración 4** como impulsor principal. Satisfecho mediante el *Enrutador de Agencias*, el *Registro Dinámico* y los *Adaptadores de Salida*. |
+| **RF-07** | Analítica de Datos | Resuelto en la **Iteración 3**. La responsabilidad de ejecutar consultas analíticas masivas fue derivada al *Almacén de Analítica (OLAP)* para no penalizar el sistema transaccional. |
