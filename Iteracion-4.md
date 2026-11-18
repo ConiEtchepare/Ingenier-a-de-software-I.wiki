@@ -12,14 +12,31 @@ En esta última iteración, el diseño se enfoca en expandir las capacidades fun
 De la arquitectura general, continuamos refinando la capa de lógica de negocio asociada al Servicio Central de Itinerarios, separando su nueva responsabilidad:
 * Lógica de Derivación (Agencias).
 
-## Paso 4: Elegir uno o más conceptos de diseño que satisfagan los impulsores seleccionados
+## Paso 4: Identificación y Selección de los Conceptos de Diseño
 
-### Tácticas de atributos de calidad 
+Para resolver los impulsores seleccionados (QA-06 y RF-06), se comparan alternativas arquitectónicas para la gestión de convenios y el envío de itinerarios hacia agencias externas:
 
-A. Tácticas de Modificabilidad:
-* **Split Module:** Dividir el módulo del Servicio Central para separar la responsabilidad de la derivación a agencias del resto de las operaciones CRUD de los itinerarios.
-* **Encapsulate:** Encapsular los formatos de datos propietarios y las reglas específicas de cada agencia de viajes detrás de adaptadores, aislando al núcleo del sistema de los cambios externos.
-* **Configuration-Time Binding / Resource Files:** En lugar de establecer las URLs de los endpoints en el código, los datos de conexión de las agencias se leerán desde un archivo de recursos o de configuración externa. Esto permite agregar nuevas agencias modificando solo un archivo, sin redesplegar el sistema.
+### Evaluación y Comparación de Alternativas Arquitectónicas
+
+| Criterio / Driver | Alternativa 1: Lógica Hardcodeada en el Core de Itinerarios | Alternativa 2: Webhook Genérico Único sin Transformación | Alternativa 3: Enrutador Desacoplado + Registro en Runtime + Adaptadores de Salida |
+| :--- | :--- | :--- | :--- |
+| **Descripción** | Incluir condicionales por agencia, URLs y mapeos JSON/XML directamente dentro del servicio CRUD de itinerarios. | Enviar un payload único estándar por HTTP POST a cualquier agencia registrada en base de datos, delegando el mapeo a la agencia. | Separar un *Enrutador de Agencias* que lee parámetros en *runtime* desde un *Registro de Agencias* y delega el formato a *Adaptadores de Salida*. |
+| **Evolucionabilidad (`QA-06`)** | **Crítica (Incumple):** Agregar o modificar una agencia obliga a editar el *Core*, recompilar y redesplegar el servicio crítico. | **Alta en código, baja en adopción:** No requiere tocar código, pero exige que todas las agencias externas adapten sus sistemas a Trotamundos. | **Óptima:** Incorporar una agencia estándar solo requiere alta en el *Registro* (sin redespliegue); agencias con formatos propios se encapsulan en adaptadores aislados. |
+| **Integración con Agencia Preferida (`RF-06`)** | **Funcional pero rígida:** Soporta formatos específicos pero acopla tiempos de entrega a los despliegues del núcleo. | **Limitada:** Falla con agencias tradicionales o sistemas GDS que exigen esquemas propietarios estrictos. | **Óptima:** Permite seleccionar la agencia preferida del usuario y traducir el itinerario al contrato exacto esperado por cada convenio. |
+| **Aislamiento de Fallos** | **Bajo:** Un error o lentitud en la API de una agencia impacta directamente en el módulo CRUD principal. | **Medio:** Desacopla el formato, pero requiere control de reintentos por destino. | **Alto:** El *Enrutador* y los *Adaptadores* aíslan la comunicación saliente del núcleo transaccional. |
+
+### Tácticas de Atributos de Calidad Seleccionadas
+
+* **Tácticas de Modificabilidad y Evolucionabilidad (QA-06):**
+  * *Split Module:* Dividir el módulo del Servicio Central de Itinerarios para separar la responsabilidad de la derivación a agencias (Enrutador de Agencias) del resto de las operaciones CRUD de los itinerarios.
+  * *Encapsulate:* Encapsular los formatos de datos propietarios y las reglas de autenticación/mapeo específicas de cada agencia de viajes detrás de Adaptadores de Salida, aislando al núcleo del sistema de los cambios externos.
+  * *Configuration-Time / Runtime Binding (Resource Files):* En lugar de establecer las URLs de los endpoints, timeouts y credenciales en el código fuente, los parámetros de conexión de las agencias se leen dinámicamente desde un Registro de Agencias externo, permitiendo dar de alta nuevos convenios sin redesplegar el sistema.
+
+### Decisión de Diseño
+
+Se selecciona la **Alternativa 3 (Enrutador de Agencias desacoplado + Registro de Configuración Dinámica + Adaptadores de Salida encapsulados)**, descartando la codificación directa en el Core por violar QA-06, y descartando el webhook genérico único por limitar la integración con agencias que poseen esquemas propietarios (RF-06). El análisis detallado de cada decisión se documenta en [ADR-08](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-08) y [ADR-09](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-09).
+
+---
 
 ## Paso 5: Instanciación de los Componentes de Diseño
 
@@ -36,6 +53,7 @@ A. Tácticas de Modificabilidad:
 ## Paso 6: Dibujo de Vistas y Decisiones de Diseño
 
 ### Vista de Módulos
+
 ```mermaid
 flowchart TD
     ServicioCentral["Servicio Central de Itinerarios (Nivel 1)"]
@@ -46,32 +64,65 @@ flowchart TD
     ModDeriv --> SubReg["Registro de Agencias (Configuración)"]
     ModDeriv --> SubAdapt1["Adaptador Agencia A (Encapsulado)"]
     ModDeriv --> SubAdapt2["Adaptador Agencia B (Encapsulado)"]
+
+    classDef l1 fill:#1e293b,stroke:#0f172a,color:#fff,font-weight:bold;
+    classDef l2 fill:#e2e8f0,stroke:#64748b,color:#0f172a,font-weight:bold;
+    classDef sub fill:#f8fafc,stroke:#3b82f6,color:#0f172a;
+
+    class ServicioCentral l1;
+    class ModCore,ModDeriv l2;
+    class SubReg,SubAdapt1,SubAdapt2 sub;
 ```
 
+#### Leyenda – Vista de Módulos (Iteración 4):
+- Caja oscura: Componente central refinado.
+- Cajas grises: Submódulos separados mediante Split Module (operaciones CRUD vs. derivación a agencias).
+- Cajas blancas con borde azul: Componentes especializados de configuración dinámica y adaptadores encapsulados por agencia.
+- Flecha: Relación estructural es parte de (descomposición jerárquica).
+
 ### Vista de Componentes y Conectores
+
 ```mermaid
 flowchart TD
     Cliente["Cliente Web / App"]
     
-    subgraph "Lógica de Negocio (Servicio Central)"
+    subgraph CoreSvc ["Lógica de Negocio (Servicio Central)"]
         Core["Instancia: Core de Itinerarios"]
         Enrutador["Enrutador de Agencias"]
-        RegConfig[("Registro/Config (Runtime)")]
-        Adaptadores["Adaptadores de Salida"]
+        RegConfig[("Registro / Config<br/>(Runtime Binding)")]
+        Adaptadores["Adaptadores de Salida<br/>(Encapsulados)"]
     end
     
     %% Funcionalidad Derivación (RF-06)
-    Cliente -- "1. Solicitar soporte / Enviar a Agencia" --> Core
-    Core -- "2. Delega derivación" --> Enrutador
-    Enrutador <-->|"3. Lee URL activa (Defer Binding)"| RegConfig
-    Enrutador -- "4. Pasa datos estandarizados" --> Adaptadores
+    Cliente -- "1. Solicitar soporte / Enviar a Agencia (HTTPS)" --> Core
+    Core -- "2. Delega derivación (DerivarItinerario)" --> Enrutador
+    Enrutador <-->|"3. Lee URL y parámetros activos (Runtime)"| RegConfig
+    Enrutador -- "4. Pasa itinerario canónico" --> Adaptadores
     
     %% Salida a Terceros
-    Adaptadores -- "5. POST HTTP (Datos traducidos)" --> APIAgencias["APIs de Agencias de Viaje"]
-```
-### Registro de Decisiones de Diseño
-* **ADR-04:** Desacoplamiento y Configuración Dinámica para la Integración con Agencias.
+    Adaptadores -- "5. POST HTTPS (Contrato traducido)" --> APIAgencias["APIs de Agencias de Viaje"]
 
+    classDef client fill:#dbeafe,stroke:#2563eb,color:#1e3a8a;
+    classDef service fill:#f1f5f9,stroke:#475569,color:#0f172a;
+    classDef config fill:#fef3c7,stroke:#d97706,color:#78350f,font-weight:bold;
+    classDef ext fill:#fee2e2,stroke:#dc2626,color:#7f1d1d;
+
+    class Cliente client;
+    class Core,Enrutador,Adaptadores service;
+    class RegConfig config;
+    class APIAgencias ext;
+```
+#### Leyenda – Vista de Componentes y Conectores (Iteración 4):
+- Componente azul: Aplicaciones cliente (Web y Móvil).
+- Componentes grises: Instancias de ejecución desacopladas dentro del dominio de itinerarios.
+- Cilindro amarillo (Registro / Config): Recurso de configuración externa consultado dinámicamente en runtime.
+- Componente rojo: Sistemas externos de agencias de viaje asociadas.
+- Flecha: Comunicación sincrónica de delegación, lectura de configuración y envío HTTP saliente.
+
+### Registro de Decisiones de Diseño
+Las resoluciones clave de esta iteración se registran de forma independiente por decisión bajo formato MADR:
+- ADR-08: Separación Modular (Split Module) y Configuración en Tiempo de Ejecución (Runtime Binding) para Alta de Agencias.
+- ADR-09: Encapsulamiento de Contratos de Agencias mediante Adaptadores de Salida Desacoplados.
 
 ## Paso 7: Evolución del Diseño
 
