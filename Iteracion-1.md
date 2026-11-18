@@ -50,7 +50,7 @@ Sobre la alternativa seleccionada, se instancian las siguientes tácticas:
 
 ### Decisión de Diseño
 
-Se selecciona la **Alternativa 3 (Microservicios Orientados a Eventos + API Gateway Único)**, complementada con las tácticas detalladas anteriormente. Se descartan las alternativas 1 y 2 porque el acoplamiento en el despliegue o en la base de datos impide garantizar el presupuesto máximo de $5\text{ minutos}$ de caída mensual ante picos climáticos o fallas de terceros (QA-02). El detalle completo de alternativas, pros, contras y trade-offs se documenta en [ADR-01](#adr-01) y [ADR-02](#adr-02).
+Se selecciona la **Alternativa 3 (Microservicios Orientados a Eventos + API Gateway Único)**, complementada con las tácticas detalladas anteriormente. Se descartan las alternativas 1 y 2 porque el acoplamiento en el despliegue o en la base de datos impide garantizar el presupuesto máximo de $5\text{ minutos}$ de caída mensual ante picos climáticos o fallas de terceros (QA-02). El detalle completo de alternativas, pros, contras y trade-offs se documenta en [ADR-01](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-01) y [ADR-02](#adr-02).
 
 ## Paso 5: Instanciación de los Conceptos de Diseño
 
