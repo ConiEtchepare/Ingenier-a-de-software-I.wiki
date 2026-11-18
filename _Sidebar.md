@@ -16,7 +16,6 @@ ADRs de Iteración 1
 
 ADRs de Iteración 2
 - [ADR-03](ADR-03)
-- [ADR-04](ADR-04)
 - [ADR-04](ADR-044)
 
 ADRs de Iteración 3
