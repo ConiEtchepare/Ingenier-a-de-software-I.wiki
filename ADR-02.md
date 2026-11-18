@@ -1,44 +1,31 @@
-## ADR-02: Implementación de Seguridad Delegada (OAuth 2.0) y Capa Anticorrupción (Adaptadores) para Integraciones Externas
+## ADR-02: Uso de API Gateway Único frente a Backend for Frontend (BFF)
 
-### Estado 
-Aceptado
+### Estado
+Aceptado.
 
-### Contexto y Problema 
-El sistema "Trotamundos" debe integrarse con servicios de terceros para extraer automáticamente la información de los viajes. Por un lado, necesita leer las bandejas de entrada de los usuarios. Por otro, debe consultar el estado de los vuelos y reservas en múltiples plataformas de aerolíneas y hoteles, cada una con formatos de datos propietarios y heterogéneos.
-
-El problema central es definir el mecanismo de integración que satisfaga los siguientes impulsores arquitectónicos:
-* **CON-02 y QA-05:** Garantizar el acceso a la información personal de los correos sin comprometer las credenciales (contraseñas) de los usuarios, limitando el alcance del acceso.
-* **QA-04:** Consumir y unificar datos provenientes de múltiples APIs externas para exponer un modelo de dominio estandarizado hacia el núcleo del sistema.
+### Contexto y Problema
+El sistema "Trotamundos" debe ser consumido tanto desde una aplicación Web (tiempo de respuesta $\le\$ 800 ms) como desde una aplicación Móvil nativa. Es necesario definir cómo exponer los servicios internos a ambas plataformas garantizando seguridad (QA-05 — acceso autorizado con OAuth 2.0), reutilización de contratos (CON-03 — soporte multi-plataforma) y manteniendo el alcance acotado para el equipo de desarrollo.
 
 ### Suposiciones
-* Los proveedores de correo de los usuarios soportan flujos estándar de delegación de autorización (OAuth 2.0).
-* Las estructuras de datos de los proveedores de viajes, aunque diferentes entre sí, contienen los atributos mínimos necesarios para consolidar un itinerario.
+* Ambas plataformas cliente (Web y Móvil) consumen los mismos recursos de dominio definidos en el contrato OpenAPI 3.0.
+* El API Gateway se desplegará en clúster activo-activo detrás de un balanceador de carga para evitar puntos únicos de falla.
 
 ### Alternativas Consideradas
 
-**Para la Seguridad (Ingesta de Correos):**
-1. **Almacenamiento de Credenciales:** Solicitar al usuario su contraseña de correo y almacenarla encriptada en la base de datos de Trotamundos para conectarse vía IMAP.
-2. **Delegación de Autorización (OAuth 2.0):** Implementar el flujo de Authorization Code, donde el usuario otorga permisos temporales a Trotamundos mediante un Access Token, sin revelar su contraseña.
+1. **Exposición Directa de Microservicios a los Clientes:** Cada cliente Web o Móvil se comunica directamente con los endpoints de cada microservicio interno.
+   * *Pros:* Elimina saltos de red intermedios (ahorra $\approx 5\text{–}15\text{ ms}$ de latencia).
+   * *Contras:* Expone la topología interna de red; obliga a duplicar autenticación, TLS y *rate-limiting* en cada servicio; el cliente móvil debe orquestar múltiples peticiones por pantalla, penalizando el presupuesto de $1,4\text{ s}$ de FCP (QA-01).
 
-**Para la Interoperabilidad (APIs de Viajes):**
-1. **Integración Directa:** El Servicio Central de Viajes se encarga de llamar a cada API externa y contiene la lógica para parsear las diferentes respuestas.
-2. **Uso de Intermediarios (Patrón Adapter / Capa Anticorrupción):** Crear submódulos conectores independientes que se encarguen de llamar a las APIs y traducir sus formatos al esquema de eventos interno de Trotamundos.
+2. **Backend for Frontend (BFF) Dedicado por Plataforma:** Creación de un servicio de borde específico para la Web y otro independiente para la App Móvil.
+   * *Pros:* Permite adaptar y recortar los *payloads* a medida de cada interfaz de usuario.
+   * *Contras:* Duplica el código de borde, los pipelines y el mantenimiento para una mejora marginal de tamaño de respuesta, comprometiendo la gestión de tiempo y alcance del proyecto[cite: 1].
 
-### Decisión 
-Implementaremos OAuth 2.0 como estándar exclusivo para el acceso a las casillas de correo de los usuarios, restringiendo los alcances a solo lectura. Además, construiremos una Capa Anticorrupción (Adaptadores) aislando la lógica de comunicación externa en conectores dedicados que actuarán como intermediarios entre los proveedores de viajes y el Bus de Eventos del sistema.
+3. **API Gateway Único con Contratos Unificados (OpenAPI):** Un punto de entrada único desplegado en alta disponibilidad que centraliza seguridad, enrutamiento y limitación de tasa bajo un contrato estándar.
+   * *Pros:* Centraliza autenticación OAuth 2.0 / JWT, TLS y *rate-limiting* en un solo componente (`QA-05`)[cite: 3]; mantiene un único contrato OpenAPI reutilizable por Web y Móvil (`CON-03`); habilita caché de respuestas en el borde para acelerar lecturas (`QA-01`).
+   * *Contras:* Introduce un salto de red adicional ($\approx 5\text{–}15\text{ ms}$ por petición) y requiere redundancia activo-activo para no convertirse en un punto único de falla (`QA-02`)[cite: 3].
 
-### Justificación 
-Se descarta absolutamente el almacenamiento de contraseñas de los usuarios debido a que viola normativas básicas de seguridad e incumple directamente la restricción CON-02 y QA-05. OAuth 2.0 mitiga el riesgo de filtración masiva de cuentas de correo en caso de una vulnerabilidad en Trotamundos.
+### Decisión
+Implementaremos un **API Gateway Único (Opción 3)** desplegado en clúster activo-activo como fachada de entrada para Web y Móvil.
 
-Respecto a la interoperabilidad, se descarta la integración directa en el Servicio Central porque acoplaría fuertemente la lógica de negocio a los esquemas externos. Si una aerolínea cambia su API, habría que modificar y redesplegar el núcleo del sistema. El uso de adaptadores asegura que los cambios externos solo afecten al conector específico, enviando siempre datos limpios y estandarizados al resto de la arquitectura.
-
-### Consecuencias e Implicaciones
-
-**Positivas:**
-* **Alta Seguridad y Confianza:** Cumplimiento total de los estándares de privacidad, lo que facilita la adopción por parte de los usuarios al no tener que entregar sus claves.
-* **Aislamiento de Cambios:** La Capa Anticorrupción protege al sistema central. Agregar una nueva aerolínea o adaptar un cambio en una API existente solo requiere modificar o agregar un pequeño módulo adaptador.
-* **Modelo de Dominio Limpio:** El núcleo del sistema trabaja únicamente con el esquema estandarizado de Trotamundos, sin conocer detalles de XML o JSON de terceros.
-
-**Negativas:**
-* **Mayor esfuerzo inicial de desarrollo:** Se requiere programar la infraestructura del Gestor OAuth y construir un adaptador por cada proveedor de viajes integrado.
-* **Dependencia de registros externos:** Requiere registrar y verificar la aplicación "Trotamundos" en las consolas de desarrolladores para que aprueben los permisos de OAuth.
+### Justificación
+Se descarta la exposición directa por riesgos de seguridad y latencia por múltiples llamadas en móvil, y se descarta el esquema BFF para evitar duplicar mantenimiento sin necesidad real. El API Gateway único cumple con la restricción multi-plataforma (`CON-03`), respeta el enfoque *Spec-Driven Development*[cite: 2] y su impacto en latencia ($\le 15\text{ ms}$) es despreciable frente al margen de $800\text{ ms}$ exigido por `QA-01`[cite: 3].
