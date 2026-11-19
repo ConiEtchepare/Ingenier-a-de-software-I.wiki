@@ -121,8 +121,8 @@ flowchart TD
 
 ### Registro de Decisiones de Diseño
 Las resoluciones clave de esta iteración se registran de forma independiente por decisión bajo formato MADR:
-- ADR-08: Separación Modular (Split Module) y Configuración en Tiempo de Ejecución (Runtime Binding) para Alta de Agencias.
-- ADR-09: Encapsulamiento de Contratos de Agencias mediante Adaptadores de Salida Desacoplados.
+- [ADR-08](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-08): Separación Modular (Split Module) y Configuración en Tiempo de Ejecución (Runtime Binding) para Alta de Agencias.
+- [ADR-09](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-09): Encapsulamiento de Contratos de Agencias mediante Adaptadores de Salida Desacoplados.
 
 ## Paso 7: Evaluación de Diseño
 
