@@ -151,4 +151,4 @@ Las resoluciones clave de esta iteración se registran formalmente de forma sepa
 | :--- | :--- |
 | **Logro del objetivo de la iteración** | **Conseguido.** El diseño resuelve de manera táctica la interacción segura con casillas personales sin almacenar contraseñas y garantiza la estandarización de los datos entrantes. |
 | **Evaluación del propósito de diseño** | **Arquitectura en progreso.** Quedan riesgos críticos relacionados con el tiempo de respuesta hacia el usuario final ($\le\$ 800 ms), la persistencia y la consolidación de datos. |
-| **Decisión de continuidad** | **Continuar iterando (Iteración 3).** Se avanzará con la Iteración 3, enfocada en refinar el **Servicio Central de Itinerarios** para resolver la persistencia de datos, la performance de lectura (800 ms) y el aislamiento analítico. |
+| **Decisión de continuidad** | **Continuar iterando** Se avanzará con la Iteración 3, enfocada en refinar el **Servicio Central de Itinerarios** para resolver la persistencia de datos, la performance de lectura (800 ms) y el aislamiento analítico. |
