@@ -133,8 +133,8 @@ flowchart TD
 
 ### Registro de Decisiones de Diseño
 Las resoluciones clave de esta iteración se registran formalmente de forma separada por decisión:
-- [ADR-03](#adr-03): Implementación de Seguridad Delegada mediante OAuth 2.0 y Scopes Mínimos para Ingesta de Correos.
-- [ADR-04](#adr-04): Implementación de Capa Anticorrupción (Adaptadores) con Modelo Canónico para Integraciones Externas.
+- [ADR-03](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-03): Implementación de Seguridad Delegada mediante OAuth 2.0 y Scopes Mínimos para Ingesta de Correos.
+- [ADR-04](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-04): Implementación de Capa Anticorrupción (Adaptadores) con Modelo Canónico para Integraciones Externas.
 
 ## Paso 7: Evaluación de Diseño
 
