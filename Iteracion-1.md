@@ -156,7 +156,7 @@ flowchart TD
 ### Registro de Decisiones de Diseño 
 
 Las resoluciones arquitectónicas tomadas en esta iteración se encuentran documentadas bajo formato MADR con su respectivo análisis de alternativas, pros, contras y trade-offs:
-- [ADR-01](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-02): Adopción de Microservicios Orientados a Eventos (EDA) como Estilo Arquitectónico Principal.
+- [ADR-01](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-01): Adopción de Microservicios Orientados a Eventos (EDA) como Estilo Arquitectónico Principal.
 - [ADR-02](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-02): Uso de API Gateway Único frente a Backend for Frontend (BFF).
 
 ## Paso 7: Evaluación de Diseño
