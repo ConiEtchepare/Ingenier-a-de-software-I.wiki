@@ -10,7 +10,7 @@
 
 **Registro de Decisiones ADRs**
 
-ADRs de Iteración 1
+*ADRs de Iteración 1*
 - [ADR-01](ADR-01)
 - [ADR-02](ADR-02)
 
