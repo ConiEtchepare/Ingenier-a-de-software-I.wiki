@@ -139,7 +139,7 @@ Las resoluciones clave de esta iteración se registran de forma independiente po
 | :--- | :--- |
 | **Logro del objetivo de la iteración** | **Conseguido.** Se integró la derivación hacia agencias de viaje garantizando crecimiento comercial y alta de nuevos convenios sin fricción ni acoplamiento sobre el núcleo del sistema. |
 | **Evaluación del propósito de diseño** | **Arquitectura completa y estable.** Tras 4 iteraciones, el diseño satisface todos los impulsores arquitectónicos primarios (Atributos de Calidad, Restricciones, Preocupaciones y Requerimientos Funcionales) mediante tácticas y patrones estandarizados. |
-| **Decisión de continuidad** | **Finalizar el ciclo ADD.** No se requieren iteraciones adicionales; todos los Requerimientos Funcionales Primarios (`RF-01` a `RF-07`) cuentan con asignación arquitectónica verificada. |
+| **Decisión de continuidad** | **Continuar iterando**. Se avanzará hacia la Iteración 5 para integrar el *Servicio de Asistente Virtual* como soporte interactivo de primer nivel conectado al *Servicio Central* y al *Enrutador de Agencias*. |
 
 ### Trazabilidad Final de Requerimientos Funcionales Primarios
 
