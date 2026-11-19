@@ -50,6 +50,7 @@ flowchart TD
 * **RF-05 - Ciclo de Vida del Viaje:** Agrupación de elementos por viaje y archivado automático al finalizar.
 * **RF-06 - Resolución de Problemas:** Integración con la agencia de viajes preferida del usuario.
 * **RF-07 - Analítica de Datos:** Recopilación de datos para consultas analíticas pesadas del equipo de datos.
+* **RF-08 - Asistente Virtual:** Implementar un bot conversacional integrado que actúe como primer nivel de soporte iterativo para gestionar reprogramaciones, consultas de estado y problemas menores, delegando a la agencia preferida del usuario únicamente aquellos casos complejos.
 
 ## Escenarios de Atributos de Calidad
 
