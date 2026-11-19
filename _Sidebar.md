@@ -32,3 +32,7 @@ ADRs de Iteración 4
 ADRs de Iteración 5
 - [ADR-10](ADR-10)
 - [ADR-11](ADR-11)
+
+ADRs de Iteración 6
+- [ADR-12](ADR-12)
+- [ADR-13](ADR-13)
