@@ -34,3 +34,43 @@ De la arquitectura definida en la Iteración 5, seleccionamos el componente conv
 ### Decisión de Diseño
 
 Se selecciona la **Alternativa 3 (Orquestador de Flujo + Adaptador NLU Encapsulado + Gestor de Escalamiento por Umbral)**, descartando el script monolítico por rigidez (QA-06) y el agente LLM sin restricciones por latencia (QA-01) y riesgo operativo en modificaciones de reservas. Las resoluciones de esta iteración se documentan en [ADR-12](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-12) y [ADR-13](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-13).
+
+## Paso 5: Instanciación de los Conceptos de Diseño
+
+### Instanciación y Asignación de Responsabilidades
+* **Orquestador Conversacional:** Coordina el ciclo de vida de cada turno de conversación, recupera el contexto de sesión, invoca al *Adaptador NLU*, enruta la intención hacia el ejecutor correspondiente y formatea la respuesta estructurada (texto + acciones sugeridas).
+* **Adaptador NLU (Clasificador de Intenciones):** Encapsula el análisis del mensaje del usuario y retorna una estructura normalizada con la intención detectada (CONSULTAR_ESTADO, REPROGRAMAR_MENOR, ESCALAR_AGENCIA, AYUDA_GENERAL), entidades extraídas (idViaje, codigoReserva, nuevaFecha) y puntaje de confianza (0.0 a 1.0).
+* **Ejecutor de Consultas y Ajustes Menores:** Resuelve operaciones de primer nivel invocando al *Servicio Central de Itinerarios* (consulta de estado de vuelo/hotel en caché o solicitud de ajuste menor soportado).
+* **Gestor de Escalamiento:** Evalúa si la intención corresponde a un problema complejo (cancelación múltiple, pérdida de conexión, reclamo comercial) o si el nivel de confianza NLU es inferior al umbral (< 0,75), disparando la derivación hacia el *Enrutador de Agencias* con el resumen de la conversación.
+
+### Definición de Interfaces y Contratos
+* **Orquestador <-> Adaptador NLU:** Interfaz interna Classify(mensaje string, historial []Mensaje) -> IntentResult (desacoplada de la implementación concreta del motor).
+* **Ejecutor de Consultas <-> Servicio Central de Itinerarios:** Llamada interna GetItinerarySummary(idViaje) / RequestMinorUpdate(idViaje, cambio).
+* **Gestor de Escalamiento <-> Enrutador de Agencias:** Llamada interna DerivarItinerario(idViaje, idAgencia, resumenChat) reutilizando el contrato definido en la Iteración 4.
+
+---
+
+## Paso 6: Dibujo de Vistas y Documentación de Decisiones de Diseño
+
+### Vista de Módulos
+
+```mermaid
+flowchart TD
+    SvcBot["Servicio de Asistente Virtual (Nivel 1)"]
+    
+    SvcBot --> ModOrq["Módulo Orquestador Conversacional"]
+    SvcBot --> ModNLU["Módulo Adaptador NLU (Encapsulado)"]
+    SvcBot --> ModExec["Módulo Ejecutor de Consultas y Ajustes"]
+    SvcBot --> ModEsc["Módulo Gestor de Escalamiento"]
+
+    classDef l1 fill:#1e293b,stroke:#0f172a,color:#fff,font-weight:bold;
+    classDef l2 fill:#e2e8f0,stroke:#64748b,color:#0f172a,font-weight:bold;
+
+    class SvcBot l1;
+    class ModOrq,ModNLU,ModExec,ModEsc l2;
+```
+
+#### Leyenda – Vista de Módulos:
+- Caja oscura: Microservicio Servicio de Asistente Virtual definido en la Iteración 5.
+- Cajas grises: Submódulos internos obtenidos mediante Split Module y Encapsulate.
+- Flecha: Relación estructural es parte de (descomposición jerárquica).
