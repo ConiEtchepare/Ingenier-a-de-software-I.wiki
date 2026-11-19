@@ -9,6 +9,7 @@
 - [Iteración 3](Iteracion-3)
 - [Iteración 4](Iteracion-4)
 - [Iteracion 5](Iteracion-5)
+- [Iteracion 6](Iteración-6)
 
 **Registro de Decisiones ADRs**
 
