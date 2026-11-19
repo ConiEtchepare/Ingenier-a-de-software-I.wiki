@@ -123,3 +123,20 @@ flowchart TD
 - [ADR-12](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-12): Encapsulamiento del Motor de Procesamiento de Lenguaje mediante Adaptador NLU.
 - [ADR-13](https://github.com/ConiEtchepare/Ingenier-a-de-software-I/wiki/ADR-13): Política Híbrida de Escalamiento a Agencias Basada en Complejidad y Umbral de Confianza.
 
+## Paso 7: Evaluación de Diseño
+
+### Análisis Cuantitativo contra los Impulsores Seleccionados
+
+| Impulsor Seleccionado | Estado | Tácticas Aplicadas | Estimación Cuantitativa y Justificación | Trade-offs y Riesgos Pendientes |
+| :--- | :--- | :--- | :--- | :--- |
+| **RF-08 y RF-06** *(Soporte Primer Nivel y Escalamiento a Agencia)* | **Conseguido** | *Split Module*, *Abstract Common Services* | Resuelve automáticamente las consultas de estado y ajustes menores; ante casos complejos o confianza NLU **$< 0,75$**, invoca en **$< 15\text{ ms}$** al *Enrutador de Agencias* adjuntando el historial resumido para evitar que el usuario repita su problema. | Requiere calibrar periódicamente las palabras clave/intenciones de escalamiento para minimizar derivaciones innecesarias. |
+| **QA-06** *(Evolucionabilidad del Motor NLU/LLM)* | **Conseguido** | *Encapsulate* (*Adaptador NLU*) | Cambiar el motor subyacente (ej. pasar de un clasificador determinístico/local en el prototipo a un modelo LLM externo en producción) requiere **0 modificaciones** en el *Orquestador*, el *Ejecutor* o el *Enrutador de Agencias*. | Introduce una estructura intermedia (`IntentResult`) que debe mantenerse compatibilizada ante nuevas entidades de dominio. |
+| **QA-01** *(Latencia Total de Respuesta >=800 ms)* | **Conseguido** | *Maintain Multiple Copies of Data*, *Reduce Computational Overhead* | Presupuesto completo en consulta de estado: Gateway ($\le 15\text{ ms}$) + sesión en caché ($\le 5\text{ ms}$) + clasificación NLU local ($\le 30\text{ ms}$) + lectura de itinerario cacheado ($\le 10\text{ ms}$) + persistencia sesión ($\le 5\text{ ms}$) = **$\approx 65\text{ ms}$** (muy por debajo del límite de $800\text{ ms}$). | Si en el futuro se configura un proveedor LLM remoto dentro del *Adaptador NLU*, la latencia de inferencia externa deberá acotarse mediante *timeouts* estrictos o *fallback* al clasificador local. |
+
+### Revisión del Objetivo y Decisión de Continuidad
+
+| Dimensión | Evaluación |
+| :--- | :--- |
+| **Logro del objetivo de la iteración** | **Conseguido.** Queda definida por completo la estructura interna del Asistente Virtual, cerrando todos los impulsores funcionales avanzados (`RF-08`) y de calidad (`QA-01`, `QA-03`, `QA-06`). |
+| **Evaluación del propósito de diseño** | **Arquitectura completa para Segunda Entrega.** El diseño total (6 iteraciones y 13 ADRs) cubre tanto el sistema base como el módulo conversacional avanzado bajo enfoque *Spec-Driven*. |
+| **Decisión de continuidad** | **Finalizar diseño e iniciar implementación del prototipo.** Se procede a actualizar `api/openapi.yaml` con los endpoints del asistente y construir el prototipo funcional verificable. |
